@@ -1,0 +1,13 @@
+{
+    "values": {
+        "APP_BASE_PATH": "",
+        "APP_LOG_CHANNEL": "stderr",
+        "CAPTCHA_TTL_SECONDS": "600",
+        "CONTENT_LANGS": "de",
+        "TEMPLATE_PATH": "vorlage"
+    },
+    "pipeline_phase": {
+        "pipeline": "dev",
+        "phase": "runtime"
+    }
+}

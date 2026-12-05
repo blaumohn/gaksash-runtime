@@ -1,0 +1,8 @@
+# Site-Definition für RunBootstrapTest: ohne Module und ohne templates/,
+# daher mit fertigen Laufzeitseiten (views).
+views:
+  lang_select: lang-select.html
+  error: error/{lang}.html
+pages:
+  - path: /
+    artifact: start/{lang}/index.html
