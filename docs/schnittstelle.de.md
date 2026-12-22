@@ -104,6 +104,12 @@ Vorlagen.
   fest `build/contact-form.yaml`). Er steht hier nur als Frage an den Menschen
   (Offene Frage 3, Bauschritt 4); alle Beispiele nutzen ein Formularschema je
   Vorlage.
+  *Umgesetzt (rt-4x7):* Name N liest `build/N-form.yaml`
+  (`ContactForm::load(…, $name = 'contact')`) und `contact/N.yaml`
+  (`ContactMessages::load(…, $name = 'contact')`); die Vorgabe N=`contact` ergibt
+  die heutigen Dateien. Ein Name mit Pfadzeichen oder `..` bricht mit Name und
+  erwartetem Pfad ab. Das Kontaktmodul nimmt in `site.yaml` `form_name` mit
+  demselben Namensmuster an. Offen bleiben die Twig-Pfade (Offene Frage 10).
 
 ## 2. Bestandstabelle
 
@@ -1127,3 +1133,9 @@ laut Bead: Namensraum, Bausteine, Fertigteile, Einstieg; Anpassung im CLI-Repo).
    `TokenViewMiddleware` als öffentlich (Abschnitt 4 sagt: `LangMiddleware` und
    `TokenViewMiddleware` ja, `ErrorHandler` nein)? Die Einstufung als
    Bauwerkzeug (Abschnitt 4 und 5) ist ebenfalls Vorschlag.
+10. **Twig-Ansicht benannter Formulare.** `TwigContactView` rendert fest
+    `@generated/contact/{lang}.twig` und `contact_ok.html.twig`
+    (`TwigContactView.php:31`). Ein Kontaktmodul mit `form_name` im Modus Twig
+    zeigt deshalb weiter die generierte Kontaktvorlage. Wie legt der Generator
+    ein benanntes Formular ab (Generatorvertrag für benannte Twig-Ansichten),
+    und wie bekommt die Ansicht den Pfad?

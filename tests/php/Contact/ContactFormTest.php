@@ -91,6 +91,65 @@ final class ContactFormTest extends TestCase
         ContactForm::load($root, self::projectRoot());
     }
 
+    public function testNamedFormReadsBuildNameYaml(): void
+    {
+        $root = $this->tempRoot();
+        file_put_contents(
+            $root . '/build/angebot-form.yaml',
+            "fields:\n  - name: firma\n    type: text\n    required: true\n"
+        );
+
+        $form = ContactForm::load($root, self::projectRoot(), 'angebot');
+
+        self::assertSame(['firma'], array_column($form->fields(), 'name'));
+    }
+
+    public function testMissingNamedFileNamesNameAndPath(): void
+    {
+        $root = $this->tempRoot();
+        $path = $root . '/build/angebot-form.yaml';
+
+        try {
+            ContactForm::load($root, self::projectRoot(), 'angebot');
+            self::fail('RuntimeException erwartet');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString($path, $e->getMessage());
+            self::assertStringContainsString('angebot', $e->getMessage());
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function invalidNames(): iterable
+    {
+        yield 'Aufstieg' => ['../contact'];
+        yield 'nur zwei Punkte' => ['..'];
+        yield 'Unterordner' => ['sub/angebot'];
+        yield 'Rückwärtsstrich' => ['sub\\angebot'];
+        yield 'absolut' => ['/etc/passwd'];
+        yield 'leer' => [''];
+        yield 'Punkt vorn' => ['.versteckt'];
+        yield 'NUL' => ["angebot\0"];
+    }
+
+    /** @dataProvider invalidNames */
+    public function testInvalidNameIsRejectedWithNameAndExpectedPath(
+        string $name
+    ): void {
+        $root = $this->tempRoot();
+
+        try {
+            ContactForm::load($root, self::projectRoot(), $name);
+            self::fail('RuntimeException erwartet');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString('Formularname ungültig', $e->getMessage());
+            self::assertStringContainsString($name, $e->getMessage());
+            self::assertStringContainsString(
+                "build/{$name}-form.yaml",
+                $e->getMessage()
+            );
+        }
+    }
+
     /** @return iterable<string, array{string, list<string>}> */
     public static function invalidSchemas(): iterable
     {

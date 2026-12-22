@@ -26,21 +26,33 @@ final class ContactForm
     {
     }
 
+    /** Muster gültiger Formularnamen; dasselbe gilt in site.schema.json. */
+    public const NAME_PATTERN = '/^[A-Za-z0-9][A-Za-z0-9_-]*$/';
+
+    /** Name des Formulars, wenn die Vorlage keinen nennt. */
+    public const DEFAULT_NAME = 'contact';
+
     /**
      * @param string $templateRoot aufgelöste Vorlagenwurzel
      * @param string $packageRoot Paketwurzel (Schema des Gerüsts)
+     * @param string $name Formularname; das Schema liegt unter
+     *     build/<name>-form.yaml
      */
     public static function load(
         string $templateRoot,
-        string $packageRoot
+        string $packageRoot,
+        string $name = self::DEFAULT_NAME
     ): self {
-        $path = Path::join($templateRoot, 'build', 'contact-form.yaml');
+        self::assertName($name, "build/{$name}-form.yaml");
+        $path = Path::join($templateRoot, 'build', "{$name}-form.yaml");
         $schemaPath = Path::join(
             $packageRoot,
             'src/resources/schemas/contact-form.schema.json'
         );
         if (!is_file($path)) {
-            throw new RuntimeException("Formularschema fehlt: {$path}");
+            throw new RuntimeException(
+                "Formularschema fehlt: {$path} (Formular {$name})"
+            );
         }
 
         try {
@@ -63,6 +75,24 @@ final class ContactForm
         }
 
         return new self(self::readFields($data->fields, $path));
+    }
+
+    /**
+     * Ein Formularname ist ein Dateiname ohne Pfadzeichen (Muster
+     * {@see self::NAME_PATTERN}); sonst brächte
+     * er den erwarteten Pfad aus der Vorlage heraus.
+     *
+     * @param string $expected erwarteter Pfad unter der Vorlagenwurzel
+     */
+    public static function assertName(string $name, string $expected): void
+    {
+        if (preg_match(self::NAME_PATTERN, $name) !== 1) {
+            throw new RuntimeException(
+                "Formularname ungültig: {$name} "
+                    . "(erwartet {$expected}; erlaubt sind Buchstaben, "
+                    . 'Ziffern, - und _, ohne Pfadzeichen)'
+            );
+        }
     }
 
     /**

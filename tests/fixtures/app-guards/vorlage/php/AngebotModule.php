@@ -2,6 +2,7 @@
 
 namespace Fixture\Guards;
 
+use Gaksash\Runtime\Contact\ContactForm;
 use Gaksash\Runtime\Module\SiteModule;
 use Gaksash\Runtime\Runtime;
 use Psr\Http\Message\ResponseInterface;
@@ -11,7 +12,9 @@ use Slim\Interfaces\RouteCollectorProxyInterface;
 /**
  * Modul einer Vorlage nach Fall H3: eigene Routen, geschützt über die
  * Fassade (rateLimit, captchaGuard, tokenGate), ohne interne Klassen.
- * Eine Route je Wächter, dazu /angebot/alle mit allen dreien.
+ * Eine Route je Wächter, dazu /angebot/alle mit allen dreien. Dazu ein
+ * zweites Formular angebot (build/angebot-form.yaml) mit eigenen Feldern an
+ * /angebot/anfrage, neben dem Kontaktformular.
  */
 final class AngebotModule implements SiteModule
 {
@@ -25,6 +28,25 @@ final class AngebotModule implements SiteModule
         array $entry
     ): void {
         $lang = $runtime->lang();
+        $form = ContactForm::load(
+            $runtime->templateRoot(),
+            $runtime->packageRoot(),
+            'angebot'
+        );
+
+        $routes->post('/anfrage', static function (
+            ServerRequestInterface $request,
+            ResponseInterface $response
+        ) use ($form): ResponseInterface {
+            $values = $form->extract((array) $request->getParsedBody());
+            $valid = $form->isValid($values);
+            $response->getBody()->write((string) json_encode([
+                'felder' => array_column($form->fields(), 'name'),
+                'gueltig' => $valid,
+                'werte' => $values,
+            ]));
+            return $response->withStatus($valid ? 200 : 422);
+        })->add($lang);
 
         // Slim führt die zuletzt hinzugefügte Middleware zuerst aus.
         $routes->post('/rate', self::action('rate'))

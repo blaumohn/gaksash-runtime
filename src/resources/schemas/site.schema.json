@@ -56,6 +56,10 @@
             "pattern": "^/(?:[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*)?(?![\\s\\S])"
           },
           "view": { "type": "string", "enum": ["twig", "html"] },
+          "form_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*(?![\\s\\S])"
+          },
           "form": {
             "type": "string",
             "pattern": "^(?=[\\s\\S]*\\{lang\\})(?:[^{}\\x00]|\\{lang\\})*\\.html(?![\\s\\S])",

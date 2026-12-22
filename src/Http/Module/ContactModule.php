@@ -39,15 +39,20 @@ final class ContactModule implements SiteModule
             $runtime->langResolver()
         );
         $lang = $runtime->lang();
+        // form_name N wählt build/N-form.yaml und contact/N.yaml; ohne
+        // Angabe gilt N = contact (contact-form.yaml, contact.yaml).
+        $name = (string) ($entry['form_name'] ?? ContactForm::DEFAULT_NAME);
         $form = ContactForm::load(
             $runtime->templateRoot(),
-            $runtime->packageRoot()
+            $runtime->packageRoot(),
+            $name
         );
         $messages = ContactMessages::load(
             $runtime->templateRoot(),
             $runtime->packageRoot(),
             $form,
-            $langResolver->supportedLangs()
+            $langResolver->supportedLangs(),
+            $name
         );
         $view = self::view($runtime, $entry, $form, $messages);
         $window = (int) $runtime->config()->get('RATE_LIMIT_WINDOW_SECONDS');

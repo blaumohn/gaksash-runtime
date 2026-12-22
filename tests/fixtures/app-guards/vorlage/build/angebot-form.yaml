@@ -1,0 +1,11 @@
+# Zweites Formular der Testvorlage (Fall H3): eigene Felder neben dem Kontakt.
+# Schema: src/resources/schemas/contact-form.schema.json
+fields:
+  - name: firma
+    type: text
+    required: true
+  - name: umfang
+    type: textarea
+    required: true
+  - name: rueckruf
+    type: email

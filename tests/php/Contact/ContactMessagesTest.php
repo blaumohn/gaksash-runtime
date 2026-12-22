@@ -99,6 +99,68 @@ final class ContactMessagesTest extends TestCase
         );
     }
 
+    public function testNamedMessagesReadContactNameYaml(): void
+    {
+        $root = $this->tempRoot();
+        mkdir($root . '/contact');
+        copy(
+            self::testvorlageRoot() . '/contact/contact.yaml',
+            $root . '/contact/angebot.yaml'
+        );
+
+        $messages = ContactMessages::load(
+            $root,
+            self::projectRoot(),
+            $this->testvorlageForm(),
+            self::LANGS,
+            'angebot'
+        );
+
+        self::assertSame('Kontakt', $messages->text('title', 'de'));
+    }
+
+    public function testMissingNamedFileNamesNameAndPath(): void
+    {
+        $root = $this->tempRoot();
+
+        try {
+            ContactMessages::load(
+                $root,
+                self::projectRoot(),
+                $this->testvorlageForm(),
+                self::LANGS,
+                'angebot'
+            );
+            self::fail('RuntimeException erwartet');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString(
+                $root . '/contact/angebot.yaml',
+                $e->getMessage()
+            );
+            self::assertStringContainsString('angebot', $e->getMessage());
+        }
+    }
+
+    public function testInvalidNameIsRejectedWithNameAndExpectedPath(): void
+    {
+        try {
+            ContactMessages::load(
+                $this->tempRoot(),
+                self::projectRoot(),
+                $this->testvorlageForm(),
+                self::LANGS,
+                '../contact'
+            );
+            self::fail('RuntimeException erwartet');
+        } catch (RuntimeException $e) {
+            self::assertStringContainsString('../contact', $e->getMessage());
+            self::assertStringContainsString(
+                'contact/../contact.yaml',
+                $e->getMessage()
+            );
+        }
+    }
+
     private function testvorlageForm(): ContactForm
     {
         return ContactForm::load(

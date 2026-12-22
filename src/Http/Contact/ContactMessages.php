@@ -15,6 +15,9 @@ use Symfony\Component\Yaml\Yaml;
  */
 final class ContactMessages
 {
+    /** Name der Meldungsdatei, wenn die Vorlage keinen nennt. */
+    public const DEFAULT_NAME = 'contact';
+
     /**
      * @param array<string, array<string, string>> $messages
      * @param array{
@@ -32,15 +35,18 @@ final class ContactMessages
      * @param string $templateRoot aufgelöste Vorlagenwurzel
      * @param string $packageRoot Paketwurzel (Schema des Gerüsts)
      * @param list<string> $languages Sprachen der Site
+     * @param string $name Name der Meldungsdatei contact/<name>.yaml
      */
     public static function load(
         string $templateRoot,
         string $packageRoot,
         ContactForm $form,
-        array $languages
+        array $languages,
+        string $name = self::DEFAULT_NAME
     ): self {
-        $path = Path::join($templateRoot, 'contact', 'contact.yaml');
-        $data = self::parse($path, $packageRoot);
+        ContactForm::assertName($name, "contact/{$name}.yaml");
+        $path = Path::join($templateRoot, 'contact', "{$name}.yaml");
+        $data = self::parse($path, $packageRoot, $name);
         $messages = $data['messages'];
         $mail = $data['mail'];
 
@@ -72,7 +78,8 @@ final class ContactMessages
     /** @return array<string, mixed> geprüfte Daten als Array */
     private static function parse(
         string $path,
-        string $packageRoot
+        string $packageRoot,
+        string $name
     ): array {
         $schemaPath = Path::join(
             $packageRoot,
@@ -80,7 +87,7 @@ final class ContactMessages
         );
         if (!is_file($path)) {
             throw new RuntimeException(
-                "Kontakt-Meldungen fehlen: {$path}"
+                "Kontakt-Meldungen fehlen: {$path} (Formular {$name})"
             );
         }
 

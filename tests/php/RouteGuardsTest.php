@@ -217,6 +217,34 @@ final class RouteGuardsTest extends TestCase
         self::assertSame(1, AngebotModule::$runs['alle']);
     }
 
+    public function testSecondFormWithOwnFieldsRunsBesideContactForm(): void
+    {
+        $response = $this->post('/angebot/anfrage', [
+            'firma' => '  Muster GmbH ',
+            'umfang' => 'zehn Stück',
+            'name' => 'fremd',
+        ]);
+
+        self::assertSame(200, $response->getStatusCode());
+        $body = json_decode((string) $response->getBody(), true);
+        self::assertSame(['firma', 'umfang', 'rueckruf'], $body['felder']);
+        self::assertSame(
+            ['firma' => 'Muster GmbH', 'umfang' => 'zehn Stück', 'rueckruf' => ''],
+            $body['werte']
+        );
+
+        self::assertSame(
+            422,
+            $this->post('/angebot/anfrage', ['firma' => 'Muster GmbH'])->getStatusCode(),
+            'Pflichtfeld umfang fehlt'
+        );
+
+        $contact = $this->get('/kontakt');
+        self::assertSame(200, $contact->getStatusCode());
+        self::assertStringContainsString('name="email"', (string) $contact->getBody());
+        self::assertStringNotContainsString('name="firma"', (string) $contact->getBody());
+    }
+
     /** @return array{captcha_id: string, captcha_answer: string} */
     private function answered(): array
     {
