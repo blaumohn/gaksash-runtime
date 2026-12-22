@@ -6,7 +6,8 @@ use RuntimeException;
 
 /**
  * Texte der Serverfehlerseite (500) je Sprache, dazu Titel und
- * Meldung der 404-Seite ohne erkannte Sprache. Eine Sprache ohne
+ * Meldung der 404-Seite ohne erkannte Sprache und die Ablehnungen von
+ * rateLimit() (429) und captchaGuard() (400). Eine Sprache ohne
  * Eintrag hat keinen Ersatz: AppBuilder::build bricht den Start ab.
  */
 final class ErrorTexts
@@ -21,6 +22,10 @@ final class ErrorTexts
             'not_found_title' => 'Nicht gefunden',
             'not_found' => 'Die angeforderte Seite wurde '
                 . 'nicht gefunden.',
+            'rate_limited_title' => 'Zu viele Anfragen',
+            'rate_limited_text' => 'Zu viele Anfragen. Bitte später erneut versuchen.',
+            'captcha_invalid_title' => 'Prüfung fehlgeschlagen',
+            'captcha_invalid_text' => 'Die Antwort auf die Sicherheitsfrage ist falsch oder abgelaufen.',
         ],
         'en' => [
             'title' => 'Server error',
@@ -29,6 +34,10 @@ final class ErrorTexts
                 . 'Please check the file permissions.',
             'not_found_title' => 'Not found',
             'not_found' => 'The requested page was not found.',
+            'rate_limited_title' => 'Too many requests',
+            'rate_limited_text' => 'Too many requests. Please try again later.',
+            'captcha_invalid_title' => 'Check failed',
+            'captcha_invalid_text' => 'The answer to the security question is wrong or has expired.',
         ],
         'es' => [
             'title' => 'Error del servidor',
@@ -37,6 +46,10 @@ final class ErrorTexts
                 . 'Compruebe los permisos del archivo.',
             'not_found_title' => 'No encontrado',
             'not_found' => 'No se ha encontrado la página solicitada.',
+            'rate_limited_title' => 'Demasiadas solicitudes',
+            'rate_limited_text' => 'Demasiadas solicitudes. Inténtelo de nuevo más tarde.',
+            'captcha_invalid_title' => 'Comprobación fallida',
+            'captcha_invalid_text' => 'La respuesta a la pregunta de seguridad es incorrecta o ha caducado.',
         ],
         'pt' => [
             'title' => 'Erro do servidor',
@@ -45,6 +58,10 @@ final class ErrorTexts
                 . 'Verifique as permissões do ficheiro.',
             'not_found_title' => 'Não encontrado',
             'not_found' => 'A página solicitada não foi encontrada.',
+            'rate_limited_title' => 'Demasiados pedidos',
+            'rate_limited_text' => 'Demasiados pedidos. Tente novamente mais tarde.',
+            'captcha_invalid_title' => 'Verificação falhou',
+            'captcha_invalid_text' => 'A resposta à pergunta de segurança está errada ou expirou.',
         ],
     ];
 

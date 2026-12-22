@@ -56,7 +56,11 @@ kann sich ohne Ankündigung ändern.
   `twig()`, `site()`, `pageView()`, `htmlCache()`, `langResolver()`,
   `responseFactory()`, `tokens()`, `captcha()`, `rateLimiter()`, `ipHash()`,
   `mailer()`, `ipResolver()`, `taskRunner()`, `appRoot()`, `packageRoot()`,
-  `templateRoot()`.
+  `templateRoot()`. Bausteine als Middleware für eigene Routen: `lang()`
+  (Sprachwahl, setzt das Attribut `lang`),
+  `rateLimit($key, $max, $windowSeconds, $texts = [])` (429 über der Grenze),
+  `captchaGuard()` (400 bei falscher CAPTCHA-Antwort) und `tokenGate()` (403
+  bei fehlendem oder falschem Token).
 - `run_bootstrap`: Funktion in `src/Http/bootstrap.php`, dünne Hülle um
   `Runtime::run`.
 

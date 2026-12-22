@@ -5,6 +5,7 @@ namespace Gaksash\Runtime\Middleware;
 use Gaksash\Runtime\ResponseHelper;
 use Gaksash\Runtime\SiteHtmlCache;
 use Gaksash\Runtime\Security\SiteTokenSubjectResolver;
+use Gaksash\Runtime\Security\TokenRequest;
 use Gaksash\Runtime\Security\TokenService;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -39,16 +40,9 @@ final class TokenViewMiddleware implements MiddlewareInterface
 
         $lang = (string) $request->getAttribute('lang');
         $response = $this->responseFactory->createResponse();
-        $tokens = $this->tokens;
         $cache = $this->htmlCache;
-        $profile = (string) ($params['profile'] ?? '');
-        if ($profile === '') {
-            $profile = $tokens->findProfileForToken($token) ?? '';
-        }
-        if (
-            !TokenService::isValidProfile($profile)
-            || !$tokens->verify($profile, $token)
-        ) {
+        $profile = TokenRequest::verifiedProfile($this->tokens, $params, $token);
+        if ($profile === null) {
             return ResponseHelper::errorFragment(
                 $response,
                 $cache,

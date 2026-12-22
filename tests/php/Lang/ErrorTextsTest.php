@@ -18,6 +18,10 @@ final class ErrorTextsTest extends TestCase
         'storage',
         'not_found_title',
         'not_found',
+        'rate_limited_title',
+        'rate_limited_text',
+        'captcha_invalid_title',
+        'captcha_invalid_text',
     ];
 
     public function testTableNamesSupportedLanguages(): void

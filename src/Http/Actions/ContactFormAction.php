@@ -7,53 +7,31 @@ use Gaksash\Runtime\Contact\ContactForm;
 use Gaksash\Runtime\Contact\ContactMessages;
 use Gaksash\Runtime\Contact\ContactView;
 use Gaksash\Runtime\ResponseHelper;
+use Gaksash\Runtime\Security\ClientIpHash;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 final class ContactFormAction
 {
+    private readonly ClientIpHash $clientIpHash;
+
     public function __construct(
         private readonly Runtime $runtime,
         private readonly ContactForm $form,
         private readonly ContactMessages $messages,
         private readonly ContactView $view
     ) {
+        $this->clientIpHash = new ClientIpHash(
+            $runtime->ipResolver(),
+            $runtime->ipHash(),
+            (bool) $runtime->config()->get('TRUST_PROXY')
+        );
     }
 
     public function __invoke(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $ipHash = $this->resolveIpHash($request);
-
-        if ($this->isRateLimited($ipHash)) {
-            return $this->renderError($request, $response, 429);
-        }
-
-        return $this->renderForm($request, $response, $ipHash, null);
-    }
-
-    private function resolveIpHash(ServerRequestInterface $request): string
-    {
-        $trustProxy = (bool) $this->runtime->config()->get('TRUST_PROXY');
-        $ip = $this->runtime->ipResolver()->resolve($request, $trustProxy);
-        return $this->runtime->ipHash()->hashIp($ip);
-    }
-
-    private function isRateLimited(string $ipHash): bool
-    {
-        $window = (int) $this->runtime->config()->get('RATE_LIMIT_WINDOW_SECONDS');
-        $maxGet = (int) $this->runtime->config()->get('CAPTCHA_MAX_GET');
-        return !$this->runtime->rateLimiter()->allow('contact_get_' . $ipHash, $maxGet, $window);
-    }
-
-    private function renderError(ServerRequestInterface $request, ResponseInterface $response, int $status): ResponseInterface
-    {
-        $lang = (string) $request->getAttribute('lang');
-        $html = $this->runtime->pageView()->error(
-            $lang,
-            $this->messages->text('rate_limited_title', $lang),
-            $this->messages->text('rate_limited_text', $lang)
-        );
-        return ResponseHelper::html($response, $html, $status);
+        // Die Ratenbegrenzung liegt als Middleware an der Route (ContactModule).
+        return $this->renderForm($request, $response, $this->clientIpHash->of($request), null);
     }
 
     private function renderForm(ServerRequestInterface $request, ResponseInterface $response, string $ipHash, ?string $error): ResponseInterface

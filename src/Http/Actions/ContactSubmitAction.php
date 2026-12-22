@@ -2,43 +2,46 @@
 
 namespace Gaksash\Runtime\Actions;
 
+use Gaksash\Runtime\Captcha\CaptchaAnswer;
 use Gaksash\Runtime\Runtime;
 use Gaksash\Runtime\Contact\ContactForm;
 use Gaksash\Runtime\Contact\ContactMessages;
 use Gaksash\Runtime\Contact\ContactView;
 use Gaksash\Runtime\ResponseHelper;
+use Gaksash\Runtime\Security\ClientIpHash;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 final class ContactSubmitAction
 {
+    private readonly ClientIpHash $clientIpHash;
+    private readonly CaptchaAnswer $captchaAnswer;
+
     public function __construct(
         private readonly Runtime $runtime,
         private readonly ContactForm $form,
         private readonly ContactMessages $messages,
         private readonly ContactView $view
     ) {
+        $this->clientIpHash = new ClientIpHash(
+            $runtime->ipResolver(),
+            $runtime->ipHash(),
+            (bool) $runtime->config()->get('TRUST_PROXY')
+        );
+        $this->captchaAnswer = new CaptchaAnswer($runtime->captcha());
     }
 
     public function __invoke(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $trustProxy = (bool) $this->runtime->config()->get('TRUST_PROXY');
-        $ip = $this->runtime->ipResolver()->resolve($request, $trustProxy);
-        $ipHash = $this->runtime->ipHash()->hashIp($ip);
-
-        $window = (int) $this->runtime->config()->get('RATE_LIMIT_WINDOW_SECONDS');
-        $maxPost = (int) $this->runtime->config()->get('CONTACT_MAX_POST');
-
-        if (!$this->runtime->rateLimiter()->allow('contact_post_' . $ipHash, $maxPost, $window)) {
-            return $this->renderRateLimit($request, $response);
-        }
+        // Die Ratenbegrenzung liegt als Middleware an der Route (ContactModule).
+        $ipHash = $this->clientIpHash->of($request);
 
         $data = $request->getParsedBody();
         $data = is_array($data) ? $data : [];
-        $captcha = $this->extractFormData($data);
+        $captcha = $this->captchaAnswer->fields($data);
         $values = $this->form->extract($data);
 
-        $captchaOk = $this->isCaptchaValid($captcha, $ipHash);
+        $captchaOk = $this->captchaAnswer->isValid($captcha, $ipHash);
 
         if (!$this->form->isValid($values) || !$captchaOk) {
             return $this->renderFormError(
@@ -67,43 +70,6 @@ final class ContactSubmitAction
         $html = $this->view->sent($lang, $values);
 
         return ResponseHelper::html($response, $html);
-    }
-
-    private function renderRateLimit(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
-    {
-        $lang = (string) $request->getAttribute('lang');
-        $html = $this->runtime->pageView()->error(
-            $lang,
-            $this->messages->text('rate_limited_title', $lang),
-            $this->messages->text('rate_limited_text', $lang)
-        );
-        return ResponseHelper::html($response, $html, 429);
-    }
-
-    /**
-     * @param array<mixed> $data
-     * @return array{captcha_id: string, captcha_answer: string}
-     */
-    private function extractFormData(array $data): array
-    {
-        return [
-            'captcha_id' => trim((string) ($data['captcha_id'] ?? '')),
-            'captcha_answer' => trim((string) ($data['captcha_answer'] ?? '')),
-        ];
-    }
-
-    /** @param array{captcha_id: string, captcha_answer: string} $form */
-    private function isCaptchaValid(array $form, string $ipHash): bool
-    {
-        if ($form['captcha_id'] === '' || $form['captcha_answer'] === '') {
-            return false;
-        }
-
-        return $this->runtime->captcha()->verify(
-            $form['captcha_id'],
-            $form['captcha_answer'],
-            $ipHash
-        );
     }
 
     /**

@@ -9,6 +9,9 @@ use Gaksash\Runtime\Contact\TwigContactView;
 use Gaksash\Runtime\Lang\LangResolver;
 use Gaksash\Runtime\Lang\RequestLangResolver;
 use Gaksash\Runtime\Middleware\LangMiddleware;
+use Gaksash\Runtime\Middleware\CaptchaGuardMiddleware;
+use Gaksash\Runtime\Middleware\RateLimitMiddleware;
+use Gaksash\Runtime\Middleware\TokenGateMiddleware;
 use Gaksash\Runtime\Middleware\TokenViewMiddleware;
 use Gaksash\Runtime\Module\ModuleRegistry;
 use Gaksash\Runtime\Module\SiteModule;
@@ -189,6 +192,9 @@ final class RuntimeFacadeTest extends TestCase
         yield 'TwigContactView' => [TwigContactView::class];
         yield 'LangMiddleware' => [LangMiddleware::class];
         yield 'TokenViewMiddleware' => [TokenViewMiddleware::class];
+        yield 'RateLimitMiddleware' => [RateLimitMiddleware::class];
+        yield 'CaptchaGuardMiddleware' => [CaptchaGuardMiddleware::class];
+        yield 'TokenGateMiddleware' => [TokenGateMiddleware::class];
         yield 'RequestLangResolver' => [RequestLangResolver::class];
     }
 

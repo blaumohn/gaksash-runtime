@@ -12,7 +12,6 @@ use Gaksash\Runtime\Contact\ContactView;
 use Gaksash\Runtime\Contact\HtmlContactView;
 use Gaksash\Runtime\Contact\TwigContactView;
 use Gaksash\Runtime\Lang\RequestLangResolver;
-use Gaksash\Runtime\Middleware\LangMiddleware;
 use Gaksash\Runtime\Runtime;
 use Gaksash\Runtime\Task\TaskHandler;
 use Gaksash\Runtime\Templating\TwigFactory;
@@ -39,11 +38,7 @@ final class ContactModule implements SiteModule
             $runtime->config(),
             $runtime->langResolver()
         );
-        $lang = new LangMiddleware(
-            $langResolver,
-            $runtime->pageView(),
-            $runtime->responseFactory()
-        );
+        $lang = $runtime->lang();
         $form = ContactForm::load(
             $runtime->templateRoot(),
             $runtime->packageRoot()
@@ -55,17 +50,32 @@ final class ContactModule implements SiteModule
             $langResolver->supportedLangs()
         );
         $view = self::view($runtime, $entry, $form, $messages);
+        $window = (int) $runtime->config()->get('RATE_LIMIT_WINDOW_SECONDS');
+        $rateLimitGet = $runtime->rateLimit(
+            'contact_get',
+            (int) $runtime->config()->get('CAPTCHA_MAX_GET'),
+            $window,
+            self::rateLimitTexts($messages, $langResolver->supportedLangs())
+        );
+        $rateLimitPost = $runtime->rateLimit(
+            'contact_post',
+            (int) $runtime->config()->get('CONTACT_MAX_POST'),
+            $window,
+            self::rateLimitTexts($messages, $langResolver->supportedLangs())
+        );
         $routes->get(
             $path,
             new ContactFormAction($runtime, $form, $messages, $view)
         )
             ->setName('contact.form')
+            ->add($rateLimitGet)
             ->add($lang);
         $routes->post(
             $path,
             new ContactSubmitAction($runtime, $form, $messages, $view)
         )
             ->setName('contact.submit')
+            ->add($rateLimitPost)
             ->add($lang);
         $routes->get('/captcha.png', new CaptchaPngAction($runtime))
             ->setName('captcha.png');
@@ -78,6 +88,26 @@ final class ContactModule implements SiteModule
     public function taskHandlers(Runtime $runtime, array $entry): array
     {
         return [];
+    }
+
+    /**
+     * Texte der Ablehnung bei Überschreitung der Grenze aus contact.yaml.
+     *
+     * @param list<string> $langs
+     * @return array<string, array{title: string, text: string}>
+     */
+    private static function rateLimitTexts(
+        ContactMessages $messages,
+        array $langs
+    ): array {
+        $texts = [];
+        foreach ($langs as $lang) {
+            $texts[$lang] = [
+                'title' => $messages->text('rate_limited_title', $lang),
+                'text' => $messages->text('rate_limited_text', $lang),
+            ];
+        }
+        return $texts;
     }
 
     /**

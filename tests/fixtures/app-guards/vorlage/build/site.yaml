@@ -1,0 +1,12 @@
+# Site-Definition für RouteGuardsTest (Fall H3): ein Modul der Vorlage
+# schützt eigene Routen mit rateLimit(), captchaGuard() und tokenGate().
+runtime_php: php
+views:
+  lang_select: lang-select.html
+  error: error/{lang}.html
+modules:
+  - module: Fixture\Guards\AngebotModule
+    path: /angebot
+pages:
+  - path: /
+    artifact: start/{lang}/index.html
