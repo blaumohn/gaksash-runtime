@@ -1,0 +1,14 @@
+# Site-Definition für RequestBehaviorTest: Kontakt im Modus twig (templates/
+# vorhanden), eine Token-Seite und fertige Laufzeitseiten (views).
+views:
+  lang_select: lang-select.html
+  error: error/{lang}.html
+modules:
+  - module: contact
+    path: /kontakt
+pages:
+  - path: /
+    artifact: start/{lang}/index.html
+  - path: /privat
+    artifact: privat/{lang}/index.html
+    private_artifact: privat-{profile}.{lang}.html

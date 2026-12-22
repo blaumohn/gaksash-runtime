@@ -128,7 +128,7 @@ final class AppContext
                 $context->tokenService
             ),
             (new ModuleRegistry(templateRoot: $templateRoot))->taskHandlers(
-                $context,
+                new Runtime($context),
                 $context->site->modules()
             )
         );

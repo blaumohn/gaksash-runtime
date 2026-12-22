@@ -4,6 +4,7 @@ namespace Gaksash\Runtime;
 
 use Gaksash\Runtime\Actions\PageAction;
 use Gaksash\Runtime\Actions\TaskAction;
+use Gaksash\Runtime\Lang\RequestLangResolver;
 use Gaksash\Runtime\Middleware\LangMiddleware;
 use Gaksash\Runtime\Middleware\TokenViewMiddleware;
 use Gaksash\Runtime\Module\ModuleRegistry;
@@ -21,31 +22,38 @@ final class Routes
     public static function register(App $app, AppContext $context): void
     {
         $site = $context->site;
+        $runtime = new Runtime($context);
         $modules = new ModuleRegistry(templateRoot: $context->templateRoot);
         foreach ($site->modules() as $index => $entry) {
             $name = (string) $entry['module'];
             $module = $modules->module($name, $index);
             if (!ModuleRegistry::isClassName($name)) {
-                $module->register($app, $context, $entry);
+                $module->register($app, $runtime, $entry);
                 continue;
             }
             $app->group(
                 (string) $entry['path'],
                 static function (
                     RouteCollectorProxyInterface $group
-                ) use ($module, $context, $entry): void {
-                    $module->register($group, $context, $entry);
+                ) use ($module, $runtime, $entry): void {
+                    $module->register($group, $runtime, $entry);
                 }
             );
         }
 
-        $lang = new LangMiddleware($context);
+        $lang = new LangMiddleware(
+            new RequestLangResolver($context->config, $context->langResolver),
+            $context->pageView,
+            $context->responseFactory
+        );
         foreach ($site->pages() as $page) {
             $path = str_replace('{slug}', '{slug:[A-Za-z0-9_-]+}', $page['path']);
             $route = $app->get($path, new PageAction($context, $page['artifact']));
             if ($page['private_artifact'] !== null) {
                 $route->add(new TokenViewMiddleware(
-                    $context,
+                    $context->tokenService,
+                    $context->htmlCache,
+                    $context->responseFactory,
                     $page['private_artifact']
                 ));
             }

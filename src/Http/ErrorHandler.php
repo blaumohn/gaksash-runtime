@@ -19,7 +19,10 @@ final class ErrorHandler
     public function __construct(AppContext $context)
     {
         $this->context = $context;
-        $this->langResolver = new RequestLangResolver($context);
+        $this->langResolver = new RequestLangResolver(
+            $context->config,
+            $context->langResolver
+        );
     }
 
     public function __invoke(

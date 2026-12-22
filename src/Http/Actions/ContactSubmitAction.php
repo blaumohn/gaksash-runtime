@@ -2,7 +2,7 @@
 
 namespace Gaksash\Runtime\Actions;
 
-use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\Runtime;
 use Gaksash\Runtime\Contact\ContactForm;
 use Gaksash\Runtime\Contact\ContactMessages;
 use Gaksash\Runtime\Contact\ContactView;
@@ -13,7 +13,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final class ContactSubmitAction
 {
     public function __construct(
-        private readonly AppContext $context,
+        private readonly Runtime $runtime,
         private readonly ContactForm $form,
         private readonly ContactMessages $messages,
         private readonly ContactView $view
@@ -22,14 +22,14 @@ final class ContactSubmitAction
 
     public function __invoke(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $trustProxy = (bool) $this->context->config->get('TRUST_PROXY');
-        $ip = $this->context->ipResolver->resolve($request, $trustProxy);
-        $ipHash = $this->context->ipHashService->hashIp($ip);
+        $trustProxy = (bool) $this->runtime->config()->get('TRUST_PROXY');
+        $ip = $this->runtime->ipResolver()->resolve($request, $trustProxy);
+        $ipHash = $this->runtime->ipHash()->hashIp($ip);
 
-        $window = (int) $this->context->config->get('RATE_LIMIT_WINDOW_SECONDS');
-        $maxPost = (int) $this->context->config->get('CONTACT_MAX_POST');
+        $window = (int) $this->runtime->config()->get('RATE_LIMIT_WINDOW_SECONDS');
+        $maxPost = (int) $this->runtime->config()->get('CONTACT_MAX_POST');
 
-        if (!$this->context->rateLimiter->allow('contact_post_' . $ipHash, $maxPost, $window)) {
+        if (!$this->runtime->rateLimiter()->allow('contact_post_' . $ipHash, $maxPost, $window)) {
             return $this->renderRateLimit($request, $response);
         }
 
@@ -53,7 +53,7 @@ final class ContactSubmitAction
 
         $lang = (string) $request->getAttribute('lang');
         $mail = $this->messages->mailMessage($values);
-        if (!$this->context->mailService->send($mail)) {
+        if (!$this->runtime->mailer()->send($mail)) {
             return $this->renderContactForm(
                 $request,
                 $response,
@@ -72,7 +72,7 @@ final class ContactSubmitAction
     private function renderRateLimit(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
         $lang = (string) $request->getAttribute('lang');
-        $html = $this->context->pageView->error(
+        $html = $this->runtime->pageView()->error(
             $lang,
             $this->messages->text('rate_limited_title', $lang),
             $this->messages->text('rate_limited_text', $lang)
@@ -99,7 +99,7 @@ final class ContactSubmitAction
             return false;
         }
 
-        return $this->context->captchaService->verify(
+        return $this->runtime->captcha()->verify(
             $form['captcha_id'],
             $form['captcha_answer'],
             $ipHash
@@ -138,15 +138,15 @@ final class ContactSubmitAction
 
     private function isLikelyDeployCase(string $captchaId): bool
     {
-        $ts = $this->context->captchaService->parseIdTimestamp($captchaId);
+        $ts = $this->runtime->captcha()->parseIdTimestamp($captchaId);
         if ($ts === null) {
             return false;
         }
-        $ttl = (int) $this->context->config->get('CAPTCHA_TTL_SECONDS');
+        $ttl = (int) $this->runtime->config()->get('CAPTCHA_TTL_SECONDS');
         if ((time() - $ts) > $ttl) {
             return false;
         }
-        return $this->context->captchaService->getChallenge($captchaId) === null;
+        return $this->runtime->captcha()->getChallenge($captchaId) === null;
     }
 
     /** @param array<string, string> $values */
@@ -159,7 +159,7 @@ final class ContactSubmitAction
         int $status
     ): ResponseInterface {
         $lang = (string) $request->getAttribute('lang');
-        $challenge = $this->context->captchaService->createChallenge($ipHash);
+        $challenge = $this->runtime->captcha()->createChallenge($ipHash);
         $captchaId = $challenge['captcha_id'];
         $captchaUrl = '/captcha.png?id=' . urlencode($captchaId);
         $html = $this->view->form(

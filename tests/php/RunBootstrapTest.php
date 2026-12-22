@@ -2,12 +2,14 @@
 
 use Gaksash\Runtime\AppBuilder;
 use Gaksash\Runtime\ConfigCompiled;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
 /**
  * Startet die Laufzeit gegen eine Kopie des fertigen Artefaktbaums
- * tests/fixtures/app-root.
+ * tests/fixtures/app-root, über run_bootstrap (router.php) und über
+ * Runtime::run mit dem Composer-Autoload (router-run.php).
  */
 final class RunBootstrapTest extends TestCase
 {
@@ -40,10 +42,18 @@ final class RunBootstrapTest extends TestCase
         (new Filesystem())->remove($this->tempRoot);
     }
 
-    public function testRunBootstrapServesStartPage(): void
+    /** @return iterable<string, array{string}> */
+    public static function entryRouters(): iterable
+    {
+        yield 'run_bootstrap' => ['router.php'];
+        yield 'Runtime::run' => ['router-run.php'];
+    }
+
+    #[DataProvider('entryRouters')]
+    public function testEntryServesStartPage(string $router): void
     {
         $port = $this->freePort();
-        $this->startServer($port);
+        $this->startServer($port, $router);
 
         $context = stream_context_create(['http' => [
             // Ohne passende Sprache antwortet / mit der Sprachauswahl (300).
@@ -60,6 +70,40 @@ final class RunBootstrapTest extends TestCase
             $body . $this->serverLog()
         );
         $this->assertStringContainsString('Fertige Startseite aus app-root', $body);
+    }
+
+    /**
+     * Ohne var/config/config.json bricht der Start mit der Ausnahme von
+     * ConfigCompiled ab: Der Server antwortet 500 ohne Inhalt und meldet
+     * die Ausnahme mit dem Pfad der fehlenden Datei, gleich bei beiden
+     * Einstiegen.
+     */
+    #[DataProvider('entryRouters')]
+    public function testEntryWithoutCompiledConfigFailsLikeRunBootstrap(string $router): void
+    {
+        $configPath = $this->appRoot . '/var/config/config.json';
+        unlink($configPath);
+        $port = $this->freePort();
+        $this->startServer($port, $router);
+
+        $context = stream_context_create(['http' => [
+            'header' => 'Accept-Language: de',
+            'ignore_errors' => true,
+            'timeout' => self::START_TIMEOUT_SECONDS,
+        ]]);
+        $body = file_get_contents("http://127.0.0.1:{$port}/", false, $context);
+
+        $this->assertNotFalse($body, $this->serverLog());
+        $this->assertMatchesRegularExpression(
+            '#^HTTP/\S+ 500\b#',
+            $http_response_header[0],
+            $this->serverLog()
+        );
+        $this->assertSame('', $body);
+        $this->assertStringContainsString(
+            "Uncaught RuntimeException: Compiled config fehlt: {$configPath}.",
+            $this->serverLog()
+        );
     }
 
     public function testBuildFailsWithoutSiteDefinition(): void
@@ -82,11 +126,11 @@ final class RunBootstrapTest extends TestCase
         return (int) substr(strrchr($name, ':'), 1);
     }
 
-    private function startServer(int $port): void
+    private function startServer(int $port, string $router): void
     {
         $log = ['file', $this->logPath(), 'a'];
         $server = proc_open(
-            [PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $this->tempRoot, self::FIXTURES . '/router.php'],
+            [PHP_BINARY, '-S', "127.0.0.1:{$port}", '-t', $this->tempRoot, self::FIXTURES . '/' . $router],
             [1 => $log, 2 => $log],
             $pipes,
             $this->tempRoot,

@@ -9,6 +9,7 @@ use Gaksash\Runtime\ConfigCompiled;
 use Gaksash\Runtime\Mail\MailService;
 use Gaksash\Runtime\Module\ModuleRegistry;
 use Gaksash\Runtime\Module\SiteModule;
+use Gaksash\Runtime\Runtime;
 use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 use Gaksash\Runtime\SiteDefinition;
 use Gaksash\Runtime\Task\Publish\PublishTaskHandler;
@@ -59,7 +60,7 @@ final class ModuleTaskHandlerTest extends TestCase
     public function testRunnerChoosesModuleHandlerForItsType(): void
     {
         $handlers = (new ModuleRegistry(['ping' => PingModule::class]))
-            ->taskHandlers(new AppContext(), [
+            ->taskHandlers(new Runtime(new AppContext()), [
                 ['module' => 'ping', 'path' => '/ping'],
             ]);
         $runner = $this->runner(array_merge(
@@ -97,7 +98,7 @@ final class ModuleTaskHandlerTest extends TestCase
     public function testModuleWithoutHandlersAddsNone(): void
     {
         $handlers = (new ModuleRegistry())->taskHandlers(
-            new AppContext(),
+            new Runtime(new AppContext()),
             [['module' => 'contact', 'path' => '/kontakt']]
         );
 
@@ -115,7 +116,7 @@ final class ModuleTaskHandlerTest extends TestCase
     public function testModuleHandlerCollidingWithCoreTypeAborts(): void
     {
         $handlers = (new ModuleRegistry(['dup' => PublishTypeModule::class]))
-            ->taskHandlers(new AppContext(), [
+            ->taskHandlers(new Runtime(new AppContext()), [
                 ['module' => 'dup', 'path' => '/dup'],
             ]);
 
@@ -194,13 +195,13 @@ final class PingModule implements SiteModule
      */
     public function register(
         RouteCollectorProxyInterface $routes,
-        AppContext $context,
+        Runtime $runtime,
         array $entry
     ): void {
     }
 
     /** @param array<string, mixed> $entry */
-    public function taskHandlers(AppContext $context, array $entry): array
+    public function taskHandlers(Runtime $runtime, array $entry): array
     {
         return [new PingTaskHandler()];
     }
@@ -214,13 +215,13 @@ final class PublishTypeModule implements SiteModule
      */
     public function register(
         RouteCollectorProxyInterface $routes,
-        AppContext $context,
+        Runtime $runtime,
         array $entry
     ): void {
     }
 
     /** @param array<string, mixed> $entry */
-    public function taskHandlers(AppContext $context, array $entry): array
+    public function taskHandlers(Runtime $runtime, array $entry): array
     {
         return [new PingTaskHandler([PublishTaskHandler::TYPE])];
     }

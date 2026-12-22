@@ -2,7 +2,7 @@
 
 namespace Gaksash\Runtime\Module;
 
-use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\Runtime;
 use Gaksash\Runtime\Task\TaskHandler;
 use Psr\Container\ContainerInterface;
 use Slim\Interfaces\RouteCollectorProxyInterface;
@@ -20,7 +20,7 @@ interface SiteModule
      */
     public function register(
         RouteCollectorProxyInterface $routes,
-        AppContext $context,
+        Runtime $runtime,
         array $entry
     ): void;
 
@@ -28,5 +28,5 @@ interface SiteModule
      * @param array<string, mixed> $entry Eintrag aus modules in site.yaml
      * @return list<TaskHandler>
      */
-    public function taskHandlers(AppContext $context, array $entry): array;
+    public function taskHandlers(Runtime $runtime, array $entry): array;
 }

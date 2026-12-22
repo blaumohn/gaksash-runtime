@@ -13,7 +13,7 @@ Gaksash\Runtime\Task\TaskHandler
 Gaksash\Runtime\Task\TaskResult
 Gaksash\Runtime\Task\QueuedTask
 Gaksash\Runtime\Security\TokenSubjectResolver
-Gaksash\Runtime\AppContext
+Gaksash\Runtime\Runtime
 run_bootstrap'
 
 if [ ! -f "$readme" ]; then

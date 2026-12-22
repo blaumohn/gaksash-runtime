@@ -2,7 +2,7 @@
 
 namespace Gaksash\Runtime\Module;
 
-use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\Runtime;
 use Gaksash\Runtime\Task\TaskHandler;
 use RuntimeException;
 
@@ -63,12 +63,12 @@ final class ModuleRegistry
      * @param list<array<string, mixed>> $entries Einträge aus modules
      * @return list<TaskHandler>
      */
-    public function taskHandlers(AppContext $context, array $entries): array
+    public function taskHandlers(Runtime $runtime, array $entries): array
     {
         $handlers = [];
         foreach ($entries as $index => $entry) {
             $module = $this->module((string) $entry['module'], $index);
-            foreach ($module->taskHandlers($context, $entry) as $handler) {
+            foreach ($module->taskHandlers($runtime, $entry) as $handler) {
                 $handlers[] = $handler;
             }
         }

@@ -2,7 +2,7 @@
 
 namespace Gaksash\Runtime\Contact;
 
-use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\SiteHtmlCache;
 use Gaksash\Runtime\View\PageViewBuilder;
 use Twig\Environment;
 
@@ -14,8 +14,8 @@ use Twig\Environment;
 final class TwigContactView implements ContactView
 {
     public function __construct(
-        private readonly AppContext $context,
         private readonly Environment $twig,
+        private readonly SiteHtmlCache $htmlCache,
         private readonly ContactMessages $messages,
         private readonly ContactForm $contactForm
     ) {
@@ -57,8 +57,8 @@ final class TwigContactView implements ContactView
     private function base(string $lang): array
     {
         return ['lang' => $lang] + PageViewBuilder::base(
-            $this->context->htmlCache->getHeaderFragmentForLang($lang),
-            $this->context->htmlCache->getFooterFragmentForLang($lang)
+            $this->htmlCache->getHeaderFragmentForLang($lang),
+            $this->htmlCache->getFooterFragmentForLang($lang)
         );
     }
 }

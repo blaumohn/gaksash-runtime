@@ -1,0 +1,20 @@
+{
+    "values": {
+        "APP_BASE_PATH": "",
+        "APP_LOG_CHANNEL": "none",
+        "CAPTCHA_MAX_GET": "100",
+        "CAPTCHA_TTL_SECONDS": "600",
+        "CONTACT_MAX_POST": "100",
+        "CONTENT_LANGS": "de",
+        "MAIL_STDOUT": "1",
+        "MAIL_TO_EMAIL": "betreiber@example.invalid",
+        "RATE_LIMIT_WINDOW_SECONDS": "60",
+        "SMTP_FROM_NAME": "Test",
+        "TEMPLATE_PATH": "vorlage",
+        "TRUST_PROXY": "0"
+    },
+    "pipeline_phase": {
+        "pipeline": "dev",
+        "phase": "runtime"
+    }
+}

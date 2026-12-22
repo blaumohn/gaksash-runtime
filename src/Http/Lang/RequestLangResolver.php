@@ -2,12 +2,16 @@
 
 namespace Gaksash\Runtime\Lang;
 
-use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\ConfigCompiled;
 use Psr\Http\Message\ServerRequestInterface;
 
 final class RequestLangResolver
 {
-    public function __construct(private readonly AppContext $context) {}
+    public function __construct(
+        private readonly ConfigCompiled $config,
+        private readonly LangResolver $langResolver,
+    ) {
+    }
 
     public function resolve(ServerRequestInterface $request): ?string
     {
@@ -18,7 +22,7 @@ final class RequestLangResolver
             return $lang;
         }
 
-        return $this->context->langResolver->fromHeader($request->getHeaderLine('Accept-Language'), $supported);
+        return $this->langResolver->fromHeader($request->getHeaderLine('Accept-Language'), $supported);
     }
 
     /**
@@ -27,7 +31,7 @@ final class RequestLangResolver
      */
     public function supportedLangs(): array
     {
-        $raw = (string) $this->context->config->get('CONTENT_LANGS');
+        $raw = (string) $this->config->get('CONTENT_LANGS');
         $langs = array_values(array_filter(array_map('trim', explode(',', strtolower($raw)))));
         if ($langs === []) {
             throw new \RuntimeException(

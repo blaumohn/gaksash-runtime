@@ -17,24 +17,27 @@ Captcha-Bilder zu erzeugen.
 
 ## Einstieg
 
-Der Einstieg ist `run_bootstrap($appRoot, $vendorDir)`. Composer lädt
-`bootstrap.php` nicht selbst; der Einstieg der Anwendung bindet die Datei
-direkt ein:
+Der Einstieg ist `Gaksash\Runtime\Runtime::run($appRoot)`. Der Einstieg der
+Anwendung bindet den Composer-Autoload ein und ruft die Methode auf, ohne den
+Paketnamen im Pfad:
 
 ```php
 <?php
 
 $appRoot = dirname(__DIR__);
-$vendorDir = $appRoot . '/vendor';
 
-require $vendorDir . '/blaumohn/gaksash-runtime/src/Http/bootstrap.php';
+require $appRoot . '/vendor/autoload.php';
 
-run_bootstrap($appRoot, $vendorDir);
+\Gaksash\Runtime\Runtime::run($appRoot);
 ```
 
-`run_bootstrap` lädt `$vendorDir/autoload.php`, liest die kompilierte
-Konfiguration aus `$appRoot/var/config/config.json` und beantwortet die
-Anfrage. Als Deploy-Root gilt der Elternordner von `$appRoot`.
+`Runtime::run` liest die kompilierte Konfiguration aus
+`$appRoot/var/config/config.json` und beantwortet die Anfrage. Als Deploy-Root
+gilt der Elternordner von `$appRoot`.
+
+`run_bootstrap($appRoot, $vendorDir)` bleibt als dünne Hülle: Composer lädt
+`bootstrap.php` nicht selbst, der Einstieg bindet die Datei direkt ein; die
+Funktion lädt `$vendorDir/autoload.php` und ruft `Runtime::run` auf.
 
 ## Öffentliche Schnittstelle
 
@@ -48,13 +51,14 @@ kann sich ohne Ankündigung ändern.
 - `Gaksash\Runtime\Task\QueuedTask`: Eingereihter Task mit Typ und Daten.
 - `Gaksash\Runtime\Security\TokenSubjectResolver`: Interface, das prüft, ob zu
   einem Token-Profil privater Inhalt existiert.
-- `Gaksash\Runtime\AppContext`: Dienste, die Module erhalten, als öffentliche
-  Eigenschaften:
-  `config`, `logger`, `twig`, `site`, `pageView`, `htmlCache`,
-  `langResolver`, `responseFactory`, `tokenService`, `captchaService`,
-  `rateLimiter`, `ipHashService`, `mailService`, `ipResolver`,
-  `taskRunner`.
-- `run_bootstrap`: Funktion in `src/Http/bootstrap.php`, der Einstieg.
+- `Gaksash\Runtime\Runtime`: Einstieg (`run`) und Fassade, die ein Modul in
+  `register` und `taskHandlers` erhält. Zugriffe: `config()`, `logger()`,
+  `twig()`, `site()`, `pageView()`, `htmlCache()`, `langResolver()`,
+  `responseFactory()`, `tokens()`, `captcha()`, `rateLimiter()`, `ipHash()`,
+  `mailer()`, `ipResolver()`, `taskRunner()`, `appRoot()`, `packageRoot()`,
+  `templateRoot()`.
+- `run_bootstrap`: Funktion in `src/Http/bootstrap.php`, dünne Hülle um
+  `Runtime::run`.
 
 ## Entwicklung
 

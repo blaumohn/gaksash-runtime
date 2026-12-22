@@ -5,7 +5,6 @@ namespace Gaksash\Runtime\Module;
 use Gaksash\Runtime\Actions\CaptchaPngAction;
 use Gaksash\Runtime\Actions\ContactFormAction;
 use Gaksash\Runtime\Actions\ContactSubmitAction;
-use Gaksash\Runtime\AppContext;
 use Gaksash\Runtime\Contact\ContactForm;
 use Gaksash\Runtime\Contact\ContactHtmlMarkers;
 use Gaksash\Runtime\Contact\ContactMessages;
@@ -14,6 +13,7 @@ use Gaksash\Runtime\Contact\HtmlContactView;
 use Gaksash\Runtime\Contact\TwigContactView;
 use Gaksash\Runtime\Lang\RequestLangResolver;
 use Gaksash\Runtime\Middleware\LangMiddleware;
+use Gaksash\Runtime\Runtime;
 use Gaksash\Runtime\Task\TaskHandler;
 use Gaksash\Runtime\Templating\TwigFactory;
 use Psr\Container\ContainerInterface;
@@ -31,35 +31,43 @@ final class ContactModule implements SiteModule
      */
     public function register(
         RouteCollectorProxyInterface $routes,
-        AppContext $context,
+        Runtime $runtime,
         array $entry
     ): void {
         $path = (string) $entry['path'];
-        $lang = new LangMiddleware($context);
+        $langResolver = new RequestLangResolver(
+            $runtime->config(),
+            $runtime->langResolver()
+        );
+        $lang = new LangMiddleware(
+            $langResolver,
+            $runtime->pageView(),
+            $runtime->responseFactory()
+        );
         $form = ContactForm::load(
-            $context->templateRoot,
-            $context->packageRoot
+            $runtime->templateRoot(),
+            $runtime->packageRoot()
         );
         $messages = ContactMessages::load(
-            $context->templateRoot,
-            $context->packageRoot,
+            $runtime->templateRoot(),
+            $runtime->packageRoot(),
             $form,
-            (new RequestLangResolver($context))->supportedLangs()
+            $langResolver->supportedLangs()
         );
-        $view = self::view($context, $entry, $form, $messages);
+        $view = self::view($runtime, $entry, $form, $messages);
         $routes->get(
             $path,
-            new ContactFormAction($context, $form, $messages, $view)
+            new ContactFormAction($runtime, $form, $messages, $view)
         )
             ->setName('contact.form')
             ->add($lang);
         $routes->post(
             $path,
-            new ContactSubmitAction($context, $form, $messages, $view)
+            new ContactSubmitAction($runtime, $form, $messages, $view)
         )
             ->setName('contact.submit')
             ->add($lang);
-        $routes->get('/captcha.png', new CaptchaPngAction($context))
+        $routes->get('/captcha.png', new CaptchaPngAction($runtime))
             ->setName('captcha.png');
     }
 
@@ -67,7 +75,7 @@ final class ContactModule implements SiteModule
      * @param array<string, mixed> $entry Eintrag aus modules in site.yaml
      * @return list<TaskHandler>
      */
-    public function taskHandlers(AppContext $context, array $entry): array
+    public function taskHandlers(Runtime $runtime, array $entry): array
     {
         return [];
     }
@@ -79,32 +87,33 @@ final class ContactModule implements SiteModule
      * @param array<string, mixed> $entry Eintrag aus modules in site.yaml
      */
     private static function view(
-        AppContext $context,
+        Runtime $runtime,
         array $entry,
         ContactForm $form,
         ContactMessages $messages
     ): ContactView {
         if (($entry['view'] ?? 'twig') !== 'html') {
-            if ($context->twig === null) {
+            $twig = $runtime->twig();
+            if ($twig === null) {
                 throw new \RuntimeException(
-                    "Vorlage {$context->templateRoot} ohne templates/: "
+                    "Vorlage {$runtime->templateRoot()} ohne templates/: "
                         . 'Kontakt im Modus twig braucht templates/'
                 );
             }
             return new TwigContactView(
-                $context,
-                $context->twig,
+                $twig,
+                $runtime->htmlCache(),
                 $messages,
                 $form
             );
         }
         return new HtmlContactView(
-            $context->htmlCache,
+            $runtime->htmlCache(),
             new ContactHtmlMarkers($form),
             (string) $entry['form'],
             (string) $entry['sent'],
             TwigFactory::prefixedPath(
-                (string) $context->config->get('APP_BASE_PATH'),
+                (string) $runtime->config()->get('APP_BASE_PATH'),
                 (string) $entry['path']
             )
         );

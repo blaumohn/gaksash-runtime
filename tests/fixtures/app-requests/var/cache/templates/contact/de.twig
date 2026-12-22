@@ -1,0 +1,6 @@
+<main><h1>{{ title }}</h1>
+{% if form.show_error %}<p class="form-error">{{ form.error_text }}</p>{% endif %}
+<form method="post" action="/kontakt">
+{% for field in form.fields %}<input name="{{ field }}" value="{{ form.values[field] ?? '' }}">
+{% endfor %}<input type="hidden" name="captcha_id" value="{{ form.captcha_id }}">
+<img src="{{ form.captcha_url }}"></form></main>

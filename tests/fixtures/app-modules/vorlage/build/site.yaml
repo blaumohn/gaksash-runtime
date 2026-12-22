@@ -1,0 +1,12 @@
+# Site-Definition für RuntimeFacadeTest: ein Modul der Vorlage (Klasse),
+# das die Fassade Runtime in register und taskHandlers erhält.
+runtime_php: php
+views:
+  lang_select: lang-select.html
+  error: error/{lang}.html
+modules:
+  - module: Fixture\Probe\ProbeModule
+    path: /probe
+pages:
+  - path: /
+    artifact: start/{lang}/index.html

@@ -2,10 +2,11 @@
 
 namespace Gaksash\Runtime\Middleware;
 
-use Gaksash\Runtime\AppContext;
 use Gaksash\Runtime\ResponseHelper;
+use Gaksash\Runtime\SiteHtmlCache;
 use Gaksash\Runtime\Security\SiteTokenSubjectResolver;
 use Gaksash\Runtime\Security\TokenService;
+use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -19,7 +20,9 @@ use Psr\Http\Server\RequestHandlerInterface;
 final class TokenViewMiddleware implements MiddlewareInterface
 {
     public function __construct(
-        private readonly AppContext $context,
+        private readonly TokenService $tokens,
+        private readonly SiteHtmlCache $htmlCache,
+        private readonly ResponseFactoryInterface $responseFactory,
         private readonly string $privateArtifact
     ) {
     }
@@ -35,9 +38,9 @@ final class TokenViewMiddleware implements MiddlewareInterface
         }
 
         $lang = (string) $request->getAttribute('lang');
-        $response = $this->context->responseFactory->createResponse();
-        $tokens = $this->context->tokenService;
-        $cache = $this->context->htmlCache;
+        $response = $this->responseFactory->createResponse();
+        $tokens = $this->tokens;
+        $cache = $this->htmlCache;
         $profile = (string) ($params['profile'] ?? '');
         if ($profile === '') {
             $profile = $tokens->findProfileForToken($token) ?? '';

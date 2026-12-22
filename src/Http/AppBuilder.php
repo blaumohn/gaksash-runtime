@@ -38,7 +38,8 @@ final class AppBuilder
 
         // Ohne Sprache startet die App nicht, auch ohne Kontakt-Modul,
         // und nicht mit einer Sprache ohne Fehlertexte.
-        $langs = (new RequestLangResolver($context))->supportedLangs();
+        $langs = (new RequestLangResolver($context->config, $context->langResolver))
+            ->supportedLangs();
         ErrorTexts::assertLanguages($langs);
 
         Routes::register($app, $context);
