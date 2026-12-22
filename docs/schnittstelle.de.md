@@ -119,7 +119,8 @@ Je versionierter Datei unter `src/` eine Zeile: Funktion (Fn), Art, ob
 **Spalten.**
 
 - *öffentlich*: `ja` = Name für Vorlagen; `Bauwerkzeug` = nur die CLI/Build
-  importiert ihn heute (Abschnitt 5); `nein` = intern (`nein (ersetzen)`: die CLI
+  importiert ihn heute (Abschnitt 5); seit L5 steht dafür `nein (Bauwerkzeug,
+  nur CLI)` und die Art `intern`; `nein` = intern (`nein (ersetzen)`: die CLI
   nennt die Klasse heute, braucht sie aber nicht in dieser Form, Abschnitt 5);
   `site.yaml` = nur über die Erklärung in `build/site.yaml` erreichbar.
 - *CLI*: Dateien des CLI-Repos (Stand 7f210ad, `/references/geruest`)
@@ -159,15 +160,15 @@ Dateinamen. Bei `bootstrap.php` steht der Verbraucher der Funktion
 
 | Fn | Funktion | Dateien |
 |---|---|---|
-| F01 | Einstieg und Aufbau | 6 |
+| F01 | Einstieg und Aufbau | 7 |
 | F02 | Site-Definition und Seiten | 4 |
-| F03 | IP-Schutz | 12 |
-| F04 | Ratenbegrenzung | 1 |
-| F05 | CAPTCHA | 2 |
+| F03 | IP-Schutz | 13 |
+| F04 | Ratenbegrenzung | 2 |
+| F05 | CAPTCHA | 4 |
 | F06 | Formular (Schema, Prüfung, Zustand, Ansicht) | 8 |
 | F07 | Kontaktformular (Fertigteil) | 3 |
 | F08 | Mail | 3 |
-| F09 | Token und Token-Seite | 6 |
+| F09 | Token und Token-Seite | 8 |
 | F10 | Sprache | 8 |
 | F11 | Aufgaben | 6 |
 | F12 | Veröffentlichen und Slot-Wechsel | 10 |
@@ -190,6 +191,7 @@ Die Spalte „Dateien“ zählt die Zeilen von 2.2.
 | `src/Http/AppBuilder.php` | F01 | intern | nein (ersetzen, Abschnitt 5) | FeatureTestCase | SeparateRootsFeatureTest, TestvorlageRuntimeModuleFeatureTest | – | – | fest | Http; FeatureTestCase, SeparateRootsFeatureTest |
 | `src/Http/AppContext.php` | F01 | intern | ja (heute); ersetzt durch Runtime | – | EchoModule, ErrorHandlerFeatureTest, RuntimeHtmlFeatureTest | – | HandwerkRuntimeFeatureTest | fest | Http (geändert); ErrorHandlerFeatureTest, HandwerkRuntimeFeatureTest, RuntimeHtmlFeatureTest |
 | `src/Http/AppLogger.php` | F01 | intern | nein | – | – | – | – | fest | Http |
+| `src/Http/Captcha/CaptchaAnswer.php` | F05 | intern | nein (liest die CAPTCHA-Antwort aus der Anfrage) | – | – | – | – | – | neu |
 | `src/Http/Captcha/CaptchaService.php` | F05 | Baustein | ja | CaptchaCommand, FeatureTestCase | – | – | – | fest (AppContext) | Http; CaptchaCommand, CaptchaServiceTest, ConcurrencyTest +1 |
 | `src/Http/ConfigCompiled.php` | F15 | Baustein | ja | FeatureTestCase | ErrorHandlerFeatureTest, RuntimeHtmlFeatureTest, SeparateRootsFeatureTest, TestvorlageRuntimeModuleFeatureTest | – | HandwerkRuntimeFeatureTest | fest | Http; ConfigCompiledTest, ErrorHandlerFeatureTest, FeatureTestCase +5 |
 | `src/Http/Contact/ContactForm.php` | F06 | Baustein | ja | ContactModuleValidator, SiteBuildService | ContactHtmlFeatureTest, ErrorHandlerFeatureTest, RuntimeHtmlFeatureTest | KarriereContactTest | HandwerkRuntimeFeatureTest | k | Http; ContactFormTest, ContactHtmlFeatureTest, ContactHtmlMarkersTest +6 |
@@ -203,7 +205,7 @@ Die Spalte „Dateien“ zählt die Zeilen von 2.2.
 | `src/Http/IpResolver.php` | F03 | Baustein | ja | – | – | – | – | fest (AppContext) | Http |
 | `src/Http/Lang/AcceptHeader.php` | F10 | intern | nein | – | – | – | – | – | Http; AcceptHeaderTest |
 | `src/Http/Lang/AcceptHeaderItem.php` | F10 | intern | nein | – | – | – | – | – | Http; AcceptHeaderItemTest, AcceptHeaderTest |
-| `src/Http/Lang/ErrorTexts.php` | F13 | Baustein | Bauwerkzeug | FeatureTestCase | ErrorHandlerFeatureTest, RuntimeHtmlFeatureTest | – | HandwerkRuntimeFeatureTest | fest | Http; ErrorHandlerFeatureTest, ErrorTextsTest, FeatureTestCase +2 |
+| `src/Http/Lang/ErrorTexts.php` | F13 | intern | nein (Bauwerkzeug, nur CLI) | FeatureTestCase | ErrorHandlerFeatureTest, RuntimeHtmlFeatureTest | – | HandwerkRuntimeFeatureTest | fest | Http; ErrorHandlerFeatureTest, ErrorTextsTest, FeatureTestCase +2 |
 | `src/Http/Lang/HeaderUtils.php` | F10 | intern | nein | – | – | – | – | – | Http; HeaderUtilsTest |
 | `src/Http/Lang/I18nResourceInterface.php` | F10 | Baustein | ja | LabelCatalog | I18nResourceTest | ContactContent, CvContent, KarriereI18nResourceTest | – | – | Http; ContactContent, CvContent, I18nResourceTest +1 |
 | `src/Http/Lang/LangResolver.php` | F10 | Baustein | ja | – | – | – | – | fest (AppContext) | Http; LangResolverTest |
@@ -211,7 +213,10 @@ Die Spalte „Dateien“ zählt die Zeilen von 2.2.
 | `src/Http/Lang/RequestLangResolver.php` | F10 | Baustein | ja | – | – | – | – | fest | Http |
 | `src/Http/Mail/MailMessage.php` | F08 | Baustein | ja | – | – | – | – | – | Http; MailMessageTest, MailServiceTest |
 | `src/Http/Mail/MailService.php` | F08 | Baustein | ja | – | – | – | – | fest (AppContext) | Http; MailServiceTest, TaskDeployTest |
+| `src/Http/Middleware/CaptchaGuardMiddleware.php` | F05 | intern | nein (Vorlagen erhalten sie als `MiddlewareInterface` aus `Runtime::captchaGuard()`) | – | – | – | – | – | neu |
 | `src/Http/Middleware/LangMiddleware.php` | F10 | Fertigteil | ja | – | EchoModule | – | – | p, k | Http |
+| `src/Http/Middleware/RateLimitMiddleware.php` | F04 | intern | nein (Vorlagen erhalten sie als `MiddlewareInterface` aus `Runtime::rateLimit()`) | – | – | – | – | – | neu |
+| `src/Http/Middleware/TokenGateMiddleware.php` | F09 | intern | nein (Vorlagen erhalten sie als `MiddlewareInterface` aus `Runtime::tokenGate()`) | – | – | – | – | – | neu |
 | `src/Http/Middleware/TokenViewMiddleware.php` | F09 | Fertigteil | ja | – | – | – | – | p (private_artifact) | Http (geändert) |
 | `src/Http/Module/ContactModule.php` | F07 | Fertigteil | site.yaml (module: contact) | – | – | – | – | k | neu |
 | `src/Http/Module/ModuleRegistry.php` | F14 | intern | nein (ersetzen, Abschnitt 5; die CLI nennt nur `AUTOLOAD_FILE`) | BuildPlan | – | – | – | fest | neu |
@@ -220,22 +225,25 @@ Die Spalte „Dateien“ zählt die Zeilen von 2.2.
 | `src/Http/Response.php` | F15 | intern | nein (ohne Nutzer) | – | – | – | – | – | Http; ResponseHeadersTest |
 | `src/Http/ResponseHelper.php` | F13 | Baustein | ja | – | – | – | – | fest | Http; ResponseHeadersTest |
 | `src/Http/Routes.php` | F01 | intern | nein | – | – | – | – | fest | Http (geändert) |
+| `src/Http/Runtime.php` | F01 | Baustein | ja (Einstieg `run` und Fassade) | – | – | – | – | fest | neu |
 | `src/Http/Runtime/RuntimeAtomicWriter.php` | F15 | Baustein | ja (auch Bauwerkzeug) | CaptchaCommand, FeatureTestCase, IpHashCommand, LocalTokenCli | – | – | – | fest | Http; CaptchaCommand, CaptchaServiceTest, ConcurrencyTest +10 |
 | `src/Http/Runtime/RuntimeLockRunner.php` | F15 | Baustein | ja (auch Bauwerkzeug) | CaptchaCommand, FeatureTestCase, IpHashCommand, LocalTokenCli | – | – | – | fest | Http; CaptchaCommand, CaptchaServiceTest, ConcurrencyTest +10 |
 | `src/Http/SchemaValidator.php` | F15 | Baustein | ja (auch Bauwerkzeug) | BaseSchemaValidator, BuildPlan | SiteDefinitionFeatureTest | CvContentRenderer, LebenslaufSchemaTest | – | fest | Http; BaseSchemaValidator, BuildPlan, CvContentRenderer +1 |
+| `src/Http/Security/ClientIpHash.php` | F03 | intern | nein (IP-Hash des Absenders für Schlüssel) | – | – | – | – | – | neu |
 | `src/Http/Security/FileIpSaltStateStore.php` | F03 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/Security/IpHashService.php` | F03 | Baustein | ja | FeatureTestCase | – | – | – | fest (AppContext) | Http; FeatureTestCase |
 | `src/Http/Security/IpSaltActionPlan.php` | F03 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/Security/IpSaltDecisionPolicy.php` | F03 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/Security/IpSaltResetExecutor.php` | F03 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/Security/IpSaltRuntime.php` | F03 | intern | nein (in der Laufzeit ungenutzt) | – | – | – | – | – | Http; IpSaltRuntimeTest |
-| `src/Http/Security/IpSaltService.php` | F03 | Baustein | Bauwerkzeug | FeatureTestCase, IpHashCommand | – | – | – | fest (AppContext) | Http; FeatureTestCase, IpHashCommand |
+| `src/Http/Security/IpSaltService.php` | F03 | intern | nein (Bauwerkzeug, nur CLI) | FeatureTestCase, IpHashCommand | – | – | – | fest (AppContext) | Http; FeatureTestCase, IpHashCommand |
 | `src/Http/Security/IpSaltState.php` | F03 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/Security/IpSaltStateStore.php` | F03 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/Security/IpSaltStateValidator.php` | F03 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/Security/RateLimiter.php` | F04 | Baustein | ja | – | – | – | – | fest (AppContext) | Http; ConcurrencyTest, RateLimiterTest |
-| `src/Http/Security/SiteTokenSubjectResolver.php` | F09 | Baustein | Bauwerkzeug | LocalTokenCli | – | – | – | fest (AppContext) | neu |
-| `src/Http/Security/TokenIssuanceService.php` | F09 | Baustein | Bauwerkzeug | LocalTokenCli | – | – | – | fest (AppContext) | Http; LocalTokenCli, TaskDeployTest, TokenIssuanceServiceTest +1 |
+| `src/Http/Security/SiteTokenSubjectResolver.php` | F09 | intern | nein (Bauwerkzeug, nur CLI) | LocalTokenCli | – | – | – | fest (AppContext) | neu |
+| `src/Http/Security/TokenIssuanceService.php` | F09 | intern | nein (Bauwerkzeug, nur CLI) | LocalTokenCli | – | – | – | fest (AppContext) | Http; LocalTokenCli, TaskDeployTest, TokenIssuanceServiceTest +1 |
+| `src/Http/Security/TokenRequest.php` | F09 | intern | nein (liest das Token aus der Anfrage) | – | – | – | – | – | neu |
 | `src/Http/Security/TokenService.php` | F09 | Baustein | ja | FeatureTestCase, LocalTokenCli | – | – | – | fest (AppContext) | Http (geändert); ConcurrencyTest, FeatureTestCase, LocalTokenCli +4 |
 | `src/Http/Security/TokenSubjectResolver.php` | F09 | Baustein | ja | – | – | – | – | – | Http |
 | `src/Http/Security/TriggerReason.php` | F03 | intern | nein | – | – | – | – | – | Http |
@@ -258,13 +266,13 @@ Die Spalte „Dateien“ zählt die Zeilen von 2.2.
 | `src/Http/Task/TaskResult.php` | F11 | Baustein | ja | – | EchoTaskHandler | – | – | m (Klassenname) | Http |
 | `src/Http/Task/TaskRunner.php` | F11 | intern | nein | – | – | – | – | fest (AppContext) | Http (geändert); TaskDeployTest |
 | `src/Http/Task/Token/TokenTaskHandler.php` | F09 | Fertigteil | nein (ab Werk, Typen token_*) | – | – | – | – | fest | Http (geändert); TaskDeployTest, TokenTaskHandlerTest |
-| `src/Http/TemplateRoot.php` | F01 | Baustein | Bauwerkzeug | BuildCommand, PublishCommand, SetupCommand, SiteBuildService +5 | CommandBuilderFeatureTest, TemplateRootCommandTest, TemplateRootTest, template_app.py | – | – | fest | Http; BuildCommand, CommandBuilderFeatureTest, SetupCommand +8 |
-| `src/Http/Templating/TwigFactory.php` | F15 | Baustein | Bauwerkzeug | BaseContentRenderer | – | MarkdownContentRendererTest | – | fest | Http; BaseContentRenderer, MarkdownContentRendererTest |
-| `src/Http/Url/QueryString.php` | F15 | Baustein | Bauwerkzeug | MarkdownContentRenderer | RuntimeHtmlFeatureTest | – | – | fest | Http; MarkdownContentRenderer, QueryStringTest, RuntimeHtmlFeatureTest |
+| `src/Http/TemplateRoot.php` | F01 | intern | nein (Bauwerkzeug, nur CLI) | BuildCommand, PublishCommand, SetupCommand, SiteBuildService +5 | CommandBuilderFeatureTest, TemplateRootCommandTest, TemplateRootTest, template_app.py | – | – | fest | Http; BuildCommand, CommandBuilderFeatureTest, SetupCommand +8 |
+| `src/Http/Templating/TwigFactory.php` | F15 | intern | nein (Bauwerkzeug, nur CLI) | BaseContentRenderer | – | MarkdownContentRendererTest | – | fest | Http; BaseContentRenderer, MarkdownContentRendererTest |
+| `src/Http/Url/QueryString.php` | F15 | intern | nein (Bauwerkzeug, nur CLI) | MarkdownContentRenderer | RuntimeHtmlFeatureTest | – | – | fest | Http; MarkdownContentRenderer, QueryStringTest, RuntimeHtmlFeatureTest |
 | `src/Http/View/HtmlDom.php` | F13 | intern | nein | – | – | – | – | – | Http |
 | `src/Http/View/HtmlRuntimePageView.php` | F13 | Ansicht | ja | – | RuntimeHtmlFeatureTest | – | HandwerkRuntimeFeatureTest | v (views) | Http; HandwerkRuntimeFeatureTest, RuntimeHtmlFeatureTest |
 | `src/Http/View/PageViewBuilder.php` | F13 | Ansicht | ja | – | – | – | – | – | Http |
-| `src/Http/View/RuntimePageMarkers.php` | F13 | Ansicht | Bauwerkzeug | RuntimeViewsCheck | – | – | – | v (views) | Http (geändert); RuntimePageAllLangsMarkersTest, RuntimePageMarkersTest, RuntimeViewsCheck |
+| `src/Http/View/RuntimePageMarkers.php` | F13 | intern | nein (Bauwerkzeug, nur CLI) | RuntimeViewsCheck | – | – | – | v (views) | Http (geändert); RuntimePageAllLangsMarkersTest, RuntimePageMarkersTest, RuntimeViewsCheck |
 | `src/Http/View/RuntimePageView.php` | F13 | Ansicht | ja | – | – | – | – | fest | Http (geändert) |
 | `src/Http/View/TwigRuntimePageView.php` | F13 | Ansicht | ja | – | – | – | – | v (ohne views) | Http (geändert) |
 | `src/Http/bootstrap.php` | F01 | Fertigteil | ja (Einstieg run_bootstrap) | index.php (ProjectPublicFiles) | – | – | – | fest | Http (geändert); index |
@@ -988,7 +996,7 @@ Alternative: die Fassade heißt `Gaksash\Runtime\App` (Offene Frage 6).
   `private_artifact`, `views`, `module: <Klasse>`.
 - Neue Formen (A5): `Runtime::rateLimit()`, `captchaGuard()`, `tokenGate()`,
   `lang()`.
-- Für Bauwerkzeuge öffentlich, für Vorlagen ohne Zusage (Abschnitt 5):
+- Bauwerkzeuge (Abschnitt 5; `@internal`, nur CLI, keine Zusage für Vorlagen):
   `IpSaltService`, `TokenIssuanceService`, `SiteTokenSubjectResolver`,
   `ErrorTexts`, `RuntimePageMarkers`, `TemplateRoot`, `TwigFactory`,
   `QueryString`. Zu ersetzen, nicht öffentlich: `AppBuilder`, `ModuleRegistry`
@@ -997,6 +1005,14 @@ Alternative: die Fassade heißt `Gaksash\Runtime\App` (Offene Frage 6).
   README listet heute weniger (`README.md:30-60`: `SiteModule`, `TaskHandler`,
   `TaskResult`, `QueuedTask`, `TokenSubjectResolver`, `AppContext`,
   `run_bootstrap`) und wäre nachzuziehen.
+- Umgesetzt (L5): Öffentlich sind `Runtime`, `LangMiddleware`,
+  `TokenViewMiddleware` und jede Klasse, deren *Art* in Abschnitt 2.2
+  Baustein oder Ansicht lautet. Die acht Bauwerkzeug-Klassen (oben) stehen
+  dort als Art `intern`, öffentlich `nein (Bauwerkzeug, nur CLI)`; in
+  Abschnitt 3 erscheinen sie weiter bei ihrer Funktion. Alle übrigen Klassen
+  tragen `@internal` im Klassen-Docblock, die Bauwerkzeuge mit dem Vermerk
+  „Nur für die CLI“. Die README-Liste „Öffentliche Schnittstelle“
+  nennt genau die Klassen ohne `@internal`; ein Test prüft das.
 
 **Einstieg ohne Paketnamen (A3).** Heute steht in
 `project-public/index.php:19` (CLI-Repo) die Zeile
@@ -1038,8 +1054,8 @@ sind `AppBuilder`, `ErrorTexts`, `IpHashService` und `ConfigCompiled`, die
 Herkunft; die Zahl 24 lässt sich damit nicht reproduzieren (Offene Frage 5).
 
 Empfehlung: **öffentlich** = Teil der Zusage für Vorlagen (Abschnitt 4);
-**Bauwerkzeug** = öffentlich, aber ohne Zusage für Vorlagen
-(`@internal` mit Vermerk „nur CLI“); **ersetzen** = die CLI braucht die Klasse
+**Bauwerkzeug** = von der CLI genutzt, aber ohne Zusage für Vorlagen
+(`@internal` mit Vermerk „nur CLI“; nicht in der README-Liste); **ersetzen** = die CLI braucht die Klasse
 nicht in dieser Form.
 
 | Klasse (`App\Http\…`, künftig `Gaksash\Runtime\…`) | genannt von (CLI-Repo) | Empfehlung |
@@ -1139,3 +1155,9 @@ laut Bead: Namensraum, Bausteine, Fertigteile, Einstieg; Anpassung im CLI-Repo).
     zeigt deshalb weiter die generierte Kontaktvorlage. Wie legt der Generator
     ein benanntes Formular ab (Generatorvertrag für benannte Twig-Ansichten),
     und wie bekommt die Ansicht den Pfad?
+11. **`TaskRunner` als Rückgabetyp der Fassade.** `Runtime::taskRunner()` liefert
+    `TaskRunner`, die Tabelle (Abschnitt 2.2) führt die Klasse als `intern`
+    (`@internal`). Eine Vorlage erreicht den Typ also über die Fassade, ohne
+    dass er zugesagt ist. Wird `TaskRunner` öffentlich (README, ohne
+    `@internal`), oder fällt `taskRunner()` weg beziehungsweise liefert eine
+    schmalere Schnittstelle?

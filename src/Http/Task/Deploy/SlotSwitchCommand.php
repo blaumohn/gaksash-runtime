@@ -5,6 +5,9 @@ namespace Gaksash\Runtime\Task\Deploy;
 use Gaksash\Runtime\Task\QueuedTask;
 use Symfony\Component\Filesystem\Path;
 
+/**
+ * @internal
+ */
 final class SlotSwitchCommand
 {
     private function __construct(

@@ -10,6 +10,8 @@ use RuntimeException;
  * Zulässig ist ein nichtleerer relativer Verzeichnispfad im App-Root
  * ohne eigenes ..-Segment, der kanonisch im App-Root und außerhalb von
  * public/ liegt.
+ *
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
  */
 final class TemplateRoot
 {

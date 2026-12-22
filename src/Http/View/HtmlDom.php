@@ -11,6 +11,8 @@ use RuntimeException;
  * Laden und Speichern fertigen HTMLs eines beliebigen Generators für
  * die Marker-Klassen des Gerüsts. libxml liest HTML 4 und gibt nicht
  * byte-gleich zurück; ohne Hinweis liest es Latin-1.
+ *
+ * @internal
  */
 final class HtmlDom
 {

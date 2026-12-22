@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Security;
 
+/**
+ * @internal
+ */
 interface IpSaltStateStore
 {
     public function readState(): IpSaltState;

@@ -19,6 +19,8 @@ use Psr\Http\Server\RequestHandlerInterface;
  * Fehlerseite. Texte der Ablehnung: je Sprache aus $texts, sonst die
  * allgemeinen aus ErrorTexts. Setzt das Attribut lang voraus
  * (LangMiddleware läuft davor).
+ *
+ * @internal
  */
 final class RateLimitMiddleware implements MiddlewareInterface
 {

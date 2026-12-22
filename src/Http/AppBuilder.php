@@ -7,6 +7,9 @@ use Gaksash\Runtime\Lang\RequestLangResolver;
 use Slim\App;
 use Slim\Factory\AppFactory as SlimAppFactory;
 
+/**
+ * @internal
+ */
 final class AppBuilder
 {
     /**

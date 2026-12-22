@@ -8,6 +8,9 @@
 
 namespace Gaksash\Runtime\Lang;
 
+/**
+ * @internal
+ */
 class HeaderUtils
 {
     public const DISPOSITION_ATTACHMENT = 'attachment';

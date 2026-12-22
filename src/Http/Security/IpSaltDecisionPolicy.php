@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Security;
 
+/**
+ * @internal
+ */
 final class IpSaltDecisionPolicy
 {
     private IpSaltStateValidator $validator;

@@ -18,6 +18,9 @@
 
 namespace Gaksash\Runtime\Url;
 
+/**
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
+ */
 final class QueryString
 {
     private const REGEXP_PART_UNRESERVED = 'A-Za-z\d_\-.~';

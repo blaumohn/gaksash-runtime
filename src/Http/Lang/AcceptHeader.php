@@ -8,6 +8,9 @@
 
 namespace Gaksash\Runtime\Lang;
 
+/**
+ * @internal
+ */
 class AcceptHeader
 {
     /** @var array<string, AcceptHeaderItem> */

@@ -6,6 +6,9 @@ use Gaksash\Runtime\AppContext;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
+/**
+ * @internal
+ */
 final class TaskAction
 {
     public function __construct(private readonly AppContext $context) {}

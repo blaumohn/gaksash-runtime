@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Task\Deploy;
 
+/**
+ * @internal
+ */
 final class SlotSnapshot
 {
     public function __construct(

@@ -5,6 +5,8 @@ namespace Gaksash\Runtime\Security;
 /**
  * Prüfung des Tokens einer Anfrage (Query-Parameter token, optional
  * profile), gemeinsam für die Token-Seite und tokenGate().
+ *
+ * @internal
  */
 final class TokenRequest
 {

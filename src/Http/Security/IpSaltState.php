@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Security;
 
+/**
+ * @internal
+ */
 final class IpSaltState
 {
     public const STATUS_IN_PROGRESS = 'IN_PROGRESS';

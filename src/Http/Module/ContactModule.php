@@ -21,6 +21,8 @@ use Slim\Interfaces\RouteCollectorProxyInterface;
 /**
  * Kontakt: Formular (GET) und Versand (POST) am erklärten Pfad, dazu
  * das CAPTCHA-Bild unter /captcha.png.
+ *
+ * @internal
  */
 final class ContactModule implements SiteModule
 {

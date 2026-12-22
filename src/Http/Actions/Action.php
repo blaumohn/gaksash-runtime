@@ -6,6 +6,9 @@ use Gaksash\Runtime\AppContext;
 use Gaksash\Runtime\ResponseHelper;
 use Psr\Http\Message\ResponseInterface;
 
+/**
+ * @internal
+ */
 abstract class Action
 {
     public function __construct(protected AppContext $context)

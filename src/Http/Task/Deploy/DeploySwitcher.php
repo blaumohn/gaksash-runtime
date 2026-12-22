@@ -5,6 +5,9 @@ namespace Gaksash\Runtime\Task\Deploy;
 use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 use Gaksash\Runtime\Runtime\RuntimeLockRunner;
 
+/**
+ * @internal
+ */
 final class DeploySwitcher
 {
     public function __construct(

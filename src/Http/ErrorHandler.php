@@ -11,6 +11,9 @@ use Slim\Exception\HttpNotFoundException;
 use Slim\Psr7\Response;
 use Throwable;
 
+/**
+ * @internal
+ */
 final class ErrorHandler
 {
     private AppContext $context;

@@ -6,6 +6,9 @@ use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 use Gaksash\Runtime\Runtime\RuntimeLockRunner;
 use Gaksash\Runtime\Storage\FileStorage;
 
+/**
+ * @internal
+ */
 final class IpSaltRuntime
 {
     private IpSaltService $service;

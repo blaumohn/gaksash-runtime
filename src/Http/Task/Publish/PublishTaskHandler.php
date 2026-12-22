@@ -15,6 +15,8 @@ use Symfony\Component\Filesystem\Path;
  * Schreiben: Im HTML-Staging liegt mindestens eine HTML-Datei, im
  * public-Staging kein Einstieg der App (index.php, .htaccess). Das
  * Staging wird danach geleert, auch nach einem Fehler.
+ *
+ * @internal
  */
 final class PublishTaskHandler implements TaskHandler
 {

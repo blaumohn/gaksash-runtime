@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Security;
 
+/**
+ * @internal
+ */
 final class IpSaltStateValidator
 {
     public function isSaltValid(?string $salt): bool

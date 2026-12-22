@@ -9,6 +9,8 @@ use Psr\Http\Message\ServerRequestInterface;
  * IP-Hash des Absenders einer Anfrage: Adresse über IpResolver (mit oder
  * ohne Proxy-Header), gehasht mit dem Salz der Site. Schlüssel von
  * Ratenbegrenzung und CAPTCHA tragen diesen Hash statt der Adresse.
+ *
+ * @internal
  */
 final class ClientIpHash
 {

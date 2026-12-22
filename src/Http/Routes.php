@@ -11,6 +11,9 @@ use Gaksash\Runtime\Module\ModuleRegistry;
 use Slim\App;
 use Slim\Interfaces\RouteCollectorProxyInterface;
 
+/**
+ * @internal
+ */
 final class Routes
 {
     /**

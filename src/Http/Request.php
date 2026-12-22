@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime;
 
+/**
+ * @internal
+ */
 final class Request
 {
     private string $method;

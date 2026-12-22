@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Task;
 
+/**
+ * @internal
+ */
 final class QueuedTaskFile
 {
     public static function load(string $filePath): QueuedTask

@@ -4,6 +4,9 @@ namespace Gaksash\Runtime\Task\Deploy;
 
 use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 
+/**
+ * @internal
+ */
 final class DeployHistoryWriter
 {
     private const HISTORY_FILE = 'log/deploy-history.ndjson';

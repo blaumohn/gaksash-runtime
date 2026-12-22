@@ -19,6 +19,8 @@ use Psr\Http\Server\RequestHandlerInterface;
  * passen. Sonst antwortet die Middleware selbst mit 400 und Fehlerseite;
  * die Route läuft dann nicht. Setzt das Attribut lang voraus
  * (LangMiddleware läuft davor).
+ *
+ * @internal
  */
 final class CaptchaGuardMiddleware implements MiddlewareInterface
 {

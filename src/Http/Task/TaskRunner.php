@@ -7,6 +7,9 @@ use Gaksash\Runtime\Mail\MailService;
 use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 use Psr\Log\LoggerInterface;
 
+/**
+ * @internal
+ */
 final class TaskRunner
 {
     private const TASK_DIR = 'var/tasks';

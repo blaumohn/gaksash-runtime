@@ -6,6 +6,9 @@ use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 use Gaksash\Runtime\Runtime\RuntimeLockRunner;
 use Gaksash\Runtime\Storage\FileStorage;
 
+/**
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
+ */
 final class IpSaltService
 {
     private const LOCK_KEY = 'ip_salt_runtime';

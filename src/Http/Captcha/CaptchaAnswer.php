@@ -5,6 +5,8 @@ namespace Gaksash\Runtime\Captcha;
 /**
  * Antwort auf eine CAPTCHA-Challenge aus den Feldern captcha_id und
  * captcha_answer eines Formulars: lesen und über CaptchaService prüfen.
+ *
+ * @internal
  */
 final class CaptchaAnswer
 {

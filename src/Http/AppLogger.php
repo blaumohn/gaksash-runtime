@@ -7,6 +7,9 @@ use Monolog\Level;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 
+/**
+ * @internal
+ */
 final class AppLogger
 {
     public static function create(string $logDir, string $channel): LoggerInterface

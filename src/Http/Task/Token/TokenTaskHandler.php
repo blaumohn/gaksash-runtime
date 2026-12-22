@@ -10,6 +10,8 @@ use Gaksash\Runtime\Task\TaskResult;
 /**
  * Task-Handler für die Token-Verwaltung: Task-Typen token_add, token_list
  * und token_revoke.
+ *
+ * @internal
  */
 final class TokenTaskHandler implements TaskHandler
 {

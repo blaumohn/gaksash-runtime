@@ -8,6 +8,8 @@ use Gaksash\Runtime\SiteHtmlCache;
 /**
  * Ein Token-Profil hat eine Seite, wenn für mindestens eine Token-Seite
  * der Site-Definition und eine Sprache das private Artefakt vorliegt.
+ *
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
  */
 final class SiteTokenSubjectResolver implements TokenSubjectResolver
 {

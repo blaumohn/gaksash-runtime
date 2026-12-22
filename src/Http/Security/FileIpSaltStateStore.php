@@ -6,6 +6,9 @@ use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 use Gaksash\Runtime\Storage\FileStorage;
 use Symfony\Component\Filesystem\Path;
 
+/**
+ * @internal
+ */
 final class FileIpSaltStateStore implements IpSaltStateStore
 {
     private const STATE_FILE = 'ip_salt.state.json';

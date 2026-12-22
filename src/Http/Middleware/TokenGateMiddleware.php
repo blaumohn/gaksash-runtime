@@ -18,6 +18,8 @@ use Psr\Http\Server\RequestHandlerInterface;
  * abgelaufener Token ergibt 403 mit dem Fragment token-invalid; ein
  * gültiger reicht die Anfrage an die Route weiter. Setzt das Attribut
  * lang voraus (LangMiddleware läuft davor).
+ *
+ * @internal
  */
 final class TokenGateMiddleware implements MiddlewareInterface
 {

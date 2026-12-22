@@ -6,6 +6,9 @@ use Gaksash\Runtime\Task\QueuedTask;
 use Gaksash\Runtime\Task\TaskHandler;
 use Gaksash\Runtime\Task\TaskResult;
 
+/**
+ * @internal
+ */
 final class DeploySwitchTaskHandler implements TaskHandler
 {
     public const TYPE = 'deploy_switch';

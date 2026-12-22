@@ -11,6 +11,9 @@ use Gaksash\Runtime\Security\ClientIpHash;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
+/**
+ * @internal
+ */
 final class ContactFormAction
 {
     private readonly ClientIpHash $clientIpHash;

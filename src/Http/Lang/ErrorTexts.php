@@ -9,6 +9,8 @@ use RuntimeException;
  * Meldung der 404-Seite ohne erkannte Sprache und die Ablehnungen von
  * rateLimit() (429) und captchaGuard() (400). Eine Sprache ohne
  * Eintrag hat keinen Ersatz: AppBuilder::build bricht den Start ab.
+ *
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
  */
 final class ErrorTexts
 {

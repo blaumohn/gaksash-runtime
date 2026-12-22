@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Security;
 
+/**
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
+ */
 final class TokenIssuanceService
 {
     public function __construct(

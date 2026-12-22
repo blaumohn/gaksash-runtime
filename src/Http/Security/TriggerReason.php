@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Security;
 
+/**
+ * @internal
+ */
 enum TriggerReason: string
 {
     case CLEAN = 'clean';

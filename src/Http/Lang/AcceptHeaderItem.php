@@ -8,6 +8,9 @@
 
 namespace Gaksash\Runtime\Lang;
 
+/**
+ * @internal
+ */
 class AcceptHeaderItem
 {
     private float $quality = 1.0;

@@ -6,6 +6,9 @@ use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
 
+/**
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
+ */
 final class TwigFactory
 {
     public static function create(string $templatesPath): Environment

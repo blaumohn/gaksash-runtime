@@ -42,7 +42,8 @@ Funktion lädt `$vendorDir/autoload.php` und ruft `Runtime::run` auf.
 ## Öffentliche Schnittstelle
 
 Nur die folgenden Namen sind öffentlich. Alles andere gilt als intern und
-kann sich ohne Ankündigung ändern.
+kann sich ohne Ankündigung ändern. Intern sind auch die Klassen, die nur die
+CLI als Bauwerkzeug nutzt; sie tragen `@internal`.
 
 - `Gaksash\Runtime\Module\SiteModule`: Interface eines Laufzeit-Moduls; meldet
   Routen an und liefert Task-Handler.
@@ -61,6 +62,38 @@ kann sich ohne Ankündigung ändern.
   `rateLimit($key, $max, $windowSeconds, $texts = [])` (429 über der Grenze),
   `captchaGuard()` (400 bei falscher CAPTCHA-Antwort) und `tokenGate()` (403
   bei fehlendem oder falschem Token).
+- `Gaksash\Runtime\Captcha\CaptchaService`: CAPTCHA erzeugen und prüfen.
+- `Gaksash\Runtime\ConfigCompiled`: Zugriff auf die kompilierte Konfiguration.
+- `Gaksash\Runtime\Contact\ContactForm`: Formularschema: Felder mit Art und Pflicht.
+- `Gaksash\Runtime\Contact\ContactMessages`: Meldungen und Mailtexte des Kontaktformulars je Sprache.
+- `Gaksash\Runtime\Contact\ContactView`: Ansicht von Formular und Bestätigung.
+- `Gaksash\Runtime\Contact\ContactHtmlMarkers`: Marken im fertigen Kontakt-HTML (Ansicht).
+- `Gaksash\Runtime\Contact\HtmlContactView`: Kontakt-Ansicht aus fertigem HTML.
+- `Gaksash\Runtime\Contact\TwigContactView`: Kontakt-Ansicht über Twig.
+- `Gaksash\Runtime\IpResolver`: Ermittelt die Adresse des Absenders.
+- `Gaksash\Runtime\Lang\I18nResourceInterface`: Quelle für Texte je Sprache.
+- `Gaksash\Runtime\Lang\LangResolver`: Sprachwahl aus `Accept-Language`.
+- `Gaksash\Runtime\Lang\LanguageProjection`: Projektion der Sprachen einer Site.
+- `Gaksash\Runtime\Lang\RequestLangResolver`: Sprache einer Anfrage (Parameter, Header).
+- `Gaksash\Runtime\Mail\MailMessage`: Eine Mail.
+- `Gaksash\Runtime\Mail\MailService`: Versand von Mails.
+- `Gaksash\Runtime\Middleware\LangMiddleware`: Middleware: Sprachwahl, setzt das Attribut `lang`.
+- `Gaksash\Runtime\Middleware\TokenViewMiddleware`: Middleware: Token-Seite mit privatem Artefakt.
+- `Gaksash\Runtime\ResponseHelper`: Hilfen für Antworten.
+- `Gaksash\Runtime\Runtime\RuntimeAtomicWriter`: Schreibt Dateien atomar.
+- `Gaksash\Runtime\Runtime\RuntimeLockRunner`: Führt Code unter Dateisperre aus.
+- `Gaksash\Runtime\SchemaValidator`: Prüft Daten gegen ein JSON-Schema.
+- `Gaksash\Runtime\Security\IpHashService`: Hash der Absenderadresse mit dem Salz der Site.
+- `Gaksash\Runtime\Security\RateLimiter`: Ratenbegrenzung.
+- `Gaksash\Runtime\Security\TokenService`: Token speichern und prüfen.
+- `Gaksash\Runtime\SiteDefinition`: Site-Definition (`site.yaml`) mit Seiten, Modulen und Ansichten.
+- `Gaksash\Runtime\SiteHtmlCache`: Fertiges HTML der Site.
+- `Gaksash\Runtime\Storage\FileStorage`: Dateispeicher.
+- `Gaksash\Runtime\Storage\StorageException`: Fehler des Dateispeichers.
+- `Gaksash\Runtime\View\HtmlRuntimePageView`: Laufzeitseiten aus fertigem HTML.
+- `Gaksash\Runtime\View\PageViewBuilder`: Baut die Ansicht der Laufzeitseiten.
+- `Gaksash\Runtime\View\RuntimePageView`: Ansicht der Laufzeitseiten.
+- `Gaksash\Runtime\View\TwigRuntimePageView`: Laufzeitseiten über Twig.
 - `run_bootstrap`: Funktion in `src/Http/bootstrap.php`, dünne Hülle um
   `Runtime::run`.
 

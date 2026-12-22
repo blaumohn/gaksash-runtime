@@ -21,6 +21,8 @@ use RuntimeException;
  * und genau ein [data-error-message]; auf der Seite genau ein
  * [data-error-detail]. Das Gerüst setzt Text (nie HTML) und lang der
  * Blöcke, entfernt Blöcke fremder Sprachen und ein leeres Detail.
+ *
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
  */
 final class RuntimePageMarkers
 {

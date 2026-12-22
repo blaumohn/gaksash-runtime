@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Task\Deploy;
 
+/**
+ * @internal
+ */
 final class CurrentSlotReader
 {
     private const PATTERNS_FILE = __DIR__ . '/../../../resources/slot-patterns.json';

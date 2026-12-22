@@ -2,6 +2,9 @@
 
 namespace Gaksash\Runtime\Task\Deploy;
 
+/**
+ * @internal
+ */
 final class SlotEntry
 {
     private const VALID_LABELS = ['a', 'b'];

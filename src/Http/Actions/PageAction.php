@@ -7,6 +7,9 @@ use Gaksash\Runtime\ResponseHelper;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
+/**
+ * @internal
+ */
 final class PageAction extends Action
 {
     public function __construct(

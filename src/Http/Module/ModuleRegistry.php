@@ -11,6 +11,8 @@ use RuntimeException;
  * Module der Vorlage nach Klassenname mit Namensraum. Eine Modulklasse
  * der Vorlage lädt der Einstieg autoload.php der Vorlagenwurzel, wie im
  * Build.
+ *
+ * @internal
  */
 final class ModuleRegistry
 {

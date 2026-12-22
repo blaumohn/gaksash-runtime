@@ -4,6 +4,9 @@ namespace Gaksash\Runtime\Security;
 
 use Symfony\Component\Filesystem\Path;
 
+/**
+ * @internal
+ */
 final class IpSaltResetExecutor
 {
     private IpSaltStateStore $stateStore;

@@ -31,6 +31,9 @@ use Gaksash\Runtime\View\TwigRuntimePageView;
 use Psr\Log\LoggerInterface;
 use Twig\Environment;
 
+/**
+ * @internal
+ */
 final class AppContext
 {
     public ConfigCompiled $config;
