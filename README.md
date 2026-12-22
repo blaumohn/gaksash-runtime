@@ -43,7 +43,8 @@ Funktion lädt `$vendorDir/autoload.php` und ruft `Runtime::run` auf.
 
 Nur die folgenden Namen sind öffentlich. Alles andere gilt als intern und
 kann sich ohne Ankündigung ändern. Intern sind auch die Klassen, die nur die
-CLI als Bauwerkzeug nutzt; sie tragen `@internal`.
+CLI als Bauwerkzeug nutzt; sie tragen `@internal` und stehen unten im Abschnitt
+„Bauwerkzeuge (nur CLI)“.
 
 - `Gaksash\Runtime\Module\SiteModule`: Interface eines Laufzeit-Moduls; meldet
   Routen an und liefert Task-Handler.
@@ -96,6 +97,25 @@ CLI als Bauwerkzeug nutzt; sie tragen `@internal`.
 - `Gaksash\Runtime\View\TwigRuntimePageView`: Laufzeitseiten über Twig.
 - `run_bootstrap`: Funktion in `src/Http/bootstrap.php`, dünne Hülle um
   `Runtime::run`.
+
+## Bauwerkzeuge (nur CLI)
+
+Diese Klassen nutzt nur die CLI, etwa beim Bauen und in ihrer Testbasis. Sie
+tragen im Docblock `@internal Nur für die CLI (Bauwerkzeug), keine Zusage für
+Vorlagen.`; Vorlagen dürfen sich nicht auf sie verlassen.
+
+- `Gaksash\Runtime\AppBuilder`: Baut die Slim-Anwendung (Testbasis der CLI).
+- `Gaksash\Runtime\Lang\ErrorTexts`: Fehlertexte der Laufzeit.
+- `Gaksash\Runtime\Module\ModuleRegistry`: Module einer Site nach Name oder
+  Klasse; die CLI nutzt den Einstieg der Vorlage.
+- `Gaksash\Runtime\Security\IpSaltService`: Salz der Absenderadresse.
+- `Gaksash\Runtime\Security\SiteTokenSubjectResolver`: Prüft Token-Profile
+  gegen die Site.
+- `Gaksash\Runtime\Security\TokenIssuanceService`: Gibt Token aus.
+- `Gaksash\Runtime\TemplateRoot`: Wurzel der Vorlage.
+- `Gaksash\Runtime\Templating\TwigFactory`: Baut die Twig-Umgebung.
+- `Gaksash\Runtime\Url\QueryString`: Abfragezeichenfolgen von Adressen.
+- `Gaksash\Runtime\View\RuntimePageMarkers`: Marken der Laufzeitseiten.
 
 ## Entwicklung
 

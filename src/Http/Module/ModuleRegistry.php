@@ -12,7 +12,7 @@ use RuntimeException;
  * der Vorlage lädt der Einstieg autoload.php der Vorlagenwurzel, wie im
  * Build.
  *
- * @internal
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
  */
 final class ModuleRegistry
 {

@@ -188,7 +188,7 @@ Die Spalte „Dateien“ zählt die Zeilen von 2.2.
 | `src/Http/Actions/ContactSubmitAction.php` | F07 | Fertigteil | nein | – | – | – | – | k | Http |
 | `src/Http/Actions/PageAction.php` | F02 | Fertigteil | nein | – | – | – | – | p | Http |
 | `src/Http/Actions/TaskAction.php` | F11 | Fertigteil | nein (Route /tasks/dispatch) | – | – | – | – | fest | Http |
-| `src/Http/AppBuilder.php` | F01 | intern | nein (ersetzen, Abschnitt 5) | FeatureTestCase | SeparateRootsFeatureTest, TestvorlageRuntimeModuleFeatureTest | – | – | fest | Http; FeatureTestCase, SeparateRootsFeatureTest |
+| `src/Http/AppBuilder.php` | F01 | intern | nein (Bauwerkzeug, nur CLI) | FeatureTestCase | SeparateRootsFeatureTest, TestvorlageRuntimeModuleFeatureTest | – | – | fest | Http; FeatureTestCase, SeparateRootsFeatureTest |
 | `src/Http/AppContext.php` | F01 | intern | ja (heute); ersetzt durch Runtime | – | EchoModule, ErrorHandlerFeatureTest, RuntimeHtmlFeatureTest | – | HandwerkRuntimeFeatureTest | fest | Http (geändert); ErrorHandlerFeatureTest, HandwerkRuntimeFeatureTest, RuntimeHtmlFeatureTest |
 | `src/Http/AppLogger.php` | F01 | intern | nein | – | – | – | – | fest | Http |
 | `src/Http/Captcha/CaptchaAnswer.php` | F05 | intern | nein (liest die CAPTCHA-Antwort aus der Anfrage) | – | – | – | – | – | neu |
@@ -219,7 +219,7 @@ Die Spalte „Dateien“ zählt die Zeilen von 2.2.
 | `src/Http/Middleware/TokenGateMiddleware.php` | F09 | intern | nein (Vorlagen erhalten sie als `MiddlewareInterface` aus `Runtime::tokenGate()`) | – | – | – | – | – | neu |
 | `src/Http/Middleware/TokenViewMiddleware.php` | F09 | Fertigteil | ja | – | – | – | – | p (private_artifact) | Http (geändert) |
 | `src/Http/Module/ContactModule.php` | F07 | Fertigteil | site.yaml (module: contact) | – | – | – | – | k | neu |
-| `src/Http/Module/ModuleRegistry.php` | F14 | intern | nein (ersetzen, Abschnitt 5; die CLI nennt nur `AUTOLOAD_FILE`) | BuildPlan | – | – | – | fest | neu |
+| `src/Http/Module/ModuleRegistry.php` | F14 | intern | nein (Bauwerkzeug, nur CLI; die CLI nennt nur `AUTOLOAD_FILE`) | BuildPlan | – | – | – | fest | neu |
 | `src/Http/Module/SiteModule.php` | F14 | Baustein | ja | – | EchoModule, TestvorlageRuntimeModuleFeatureTest | – | – | m (Klassenname) | neu |
 | `src/Http/Request.php` | F15 | intern | nein (ohne Nutzer) | – | – | – | – | – | Http |
 | `src/Http/Response.php` | F15 | intern | nein (ohne Nutzer) | – | – | – | – | – | Http; ResponseHeadersTest |
@@ -300,8 +300,8 @@ entsprechen `AppContext.php:36-56` eins zu eins: `config()`, `logger()`,
 ### F01 Einstieg und Aufbau
 
 Art: `bootstrap.php` Fertigteil (Einstieg); `AppContext`, `AppBuilder`, `Routes`,
-`AppLogger` intern (`Runtime` ersetzt `AppContext` und `AppBuilder`);
-`TemplateRoot` Baustein nur für Bauwerkzeuge (Abschnitt 5).
+`AppLogger` intern (`Runtime` ersetzt `AppContext`); `AppBuilder` und
+`TemplateRoot` Bausteine nur für Bauwerkzeuge (Abschnitt 5).
 
 Träger: `bootstrap.php:6-14` (`run_bootstrap`), `AppBuilder.php:31-53`
 (`build`), `AppContext.php:63-144` (`fromConfig`), `Routes.php:21-57`.
@@ -833,7 +833,7 @@ Fehlbenutzung:
 ### F14 Laufzeit-Module
 
 Art: `SiteModule` Baustein (Erweiterungspunkt, öffentlich); `ModuleRegistry`
-intern und zu ersetzen (die CLI importiert nur `AUTOLOAD_FILE`,
+intern, Baustein nur für Bauwerkzeuge (die CLI importiert nur `AUTOLOAD_FILE`,
 `BuildPlan.php:25`, CLI-Repo; Abschnitt 5). Namen: `SiteModule`; Signatur im Entwurf mit `Runtime` statt
 `AppContext` (A4).
 
@@ -999,8 +999,8 @@ Alternative: die Fassade heißt `Gaksash\Runtime\App` (Offene Frage 6).
 - Bauwerkzeuge (Abschnitt 5; `@internal`, nur CLI, keine Zusage für Vorlagen):
   `IpSaltService`, `TokenIssuanceService`, `SiteTokenSubjectResolver`,
   `ErrorTexts`, `RuntimePageMarkers`, `TemplateRoot`, `TwigFactory`,
-  `QueryString`. Zu ersetzen, nicht öffentlich: `AppBuilder`, `ModuleRegistry`
-  (und `AppContext` durch `Runtime`).
+  `QueryString`, `AppBuilder`, `ModuleRegistry`. Zu ersetzen, nicht
+  öffentlich: `AppContext` durch `Runtime`.
 - Alles andere gilt als intern und wird mit `@internal` gekennzeichnet; die
   README listet heute weniger (`README.md:30-60`: `SiteModule`, `TaskHandler`,
   `TaskResult`, `QueuedTask`, `TokenSubjectResolver`, `AppContext`,
@@ -1055,7 +1055,7 @@ Herkunft; die Zahl 24 lässt sich damit nicht reproduzieren (Offene Frage 5).
 
 Empfehlung: **öffentlich** = Teil der Zusage für Vorlagen (Abschnitt 4);
 **Bauwerkzeug** = von der CLI genutzt, aber ohne Zusage für Vorlagen
-(`@internal` mit Vermerk „nur CLI“; nicht in der README-Liste); **ersetzen** = die CLI braucht die Klasse
+(`@internal` mit Vermerk „nur CLI“; im README-Abschnitt „Bauwerkzeuge (nur CLI)“, nicht in der Liste der öffentlichen Namen); **ersetzen** = die CLI braucht die Klasse
 nicht in dieser Form.
 
 | Klasse (`App\Http\…`, künftig `Gaksash\Runtime\…`) | genannt von (CLI-Repo) | Empfehlung |
@@ -1066,7 +1066,7 @@ nicht in dieser Form.
 | `Contact\ContactMessages` | `ContactModuleValidator` | öffentlich |
 | `Lang\I18nResourceInterface` | `LabelCatalog` | öffentlich |
 | `Lang\LanguageProjection` | `LabelCatalog` | öffentlich |
-| `Module\ModuleRegistry` | `BuildPlan` | ersetzen: nur die Konstante `AUTOLOAD_FILE` (`BuildPlan.php:25`); sie wandert nach `SiteDefinition` |
+| `Module\ModuleRegistry` | `BuildPlan` | Bauwerkzeug (nur die Konstante `AUTOLOAD_FILE`, `BuildPlan.php:25`) |
 | `Runtime\RuntimeAtomicWriter` | `CaptchaCommand`, `IpHashCommand`, `LocalTokenCli`, `FeatureTestCase` | öffentlich |
 | `Runtime\RuntimeLockRunner` | wie `RuntimeAtomicWriter` | öffentlich |
 | `SchemaValidator` | `BaseSchemaValidator`, `BuildPlan` | öffentlich |
@@ -1081,7 +1081,7 @@ nicht in dieser Form.
 | `Templating\TwigFactory` | `BaseContentRenderer` | Bauwerkzeug |
 | `Url\QueryString` | `MarkdownContentRenderer` | Bauwerkzeug |
 | `View\RuntimePageMarkers` | `RuntimeViewsCheck` | Bauwerkzeug (Ansicht; `*Problems`) |
-| `AppBuilder` | nur `FeatureTestCase` | ersetzen durch `Runtime`-Aufbau für Tests |
+| `AppBuilder` | nur `FeatureTestCase` | Bauwerkzeug |
 | `ConfigCompiled` | nur `FeatureTestCase` | öffentlich |
 | `Lang\ErrorTexts` | nur `FeatureTestCase` | Bauwerkzeug |
 | `Security\IpHashService` | nur `FeatureTestCase` | öffentlich |

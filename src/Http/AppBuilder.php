@@ -8,7 +8,7 @@ use Slim\App;
 use Slim\Factory\AppFactory as SlimAppFactory;
 
 /**
- * @internal
+ * @internal Nur für die CLI (Bauwerkzeug), keine Zusage für Vorlagen.
  */
 final class AppBuilder
 {
