@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Security;
+namespace Gaksash\Runtime\Security;
 
 /**
  * Prüft, ob zu einem Token-Profil überhaupt privater Inhalt existiert.

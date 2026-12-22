@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Task\Deploy;
+namespace Gaksash\Runtime\Task\Deploy;
 
-use App\Http\Task\QueuedTask;
+use Gaksash\Runtime\Task\QueuedTask;
 use Symfony\Component\Filesystem\Path;
 
 final class SlotSwitchCommand

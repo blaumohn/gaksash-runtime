@@ -8,7 +8,7 @@
 
 namespace Tests\Http\Lang;
 
-use App\Http\Lang\AcceptHeaderItem;
+use Gaksash\Runtime\Lang\AcceptHeaderItem;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

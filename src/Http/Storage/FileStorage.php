@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Storage;
+namespace Gaksash\Runtime\Storage;
 
-use App\Http\Storage\StorageException;
+use Gaksash\Runtime\Storage\StorageException;
 
 final class FileStorage
 {

@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
-use App\Http\Actions\PageAction;
-use App\Http\Actions\TaskAction;
-use App\Http\Middleware\LangMiddleware;
-use App\Http\Middleware\TokenViewMiddleware;
-use App\Http\Module\ModuleRegistry;
+use Gaksash\Runtime\Actions\PageAction;
+use Gaksash\Runtime\Actions\TaskAction;
+use Gaksash\Runtime\Middleware\LangMiddleware;
+use Gaksash\Runtime\Middleware\TokenViewMiddleware;
+use Gaksash\Runtime\Module\ModuleRegistry;
 use Slim\App;
 use Slim\Interfaces\RouteCollectorProxyInterface;
 

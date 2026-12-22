@@ -1,21 +1,21 @@
 <?php
 
-namespace App\Http\Module;
+namespace Gaksash\Runtime\Module;
 
-use App\Http\Actions\CaptchaPngAction;
-use App\Http\Actions\ContactFormAction;
-use App\Http\Actions\ContactSubmitAction;
-use App\Http\AppContext;
-use App\Http\Contact\ContactForm;
-use App\Http\Contact\ContactHtmlMarkers;
-use App\Http\Contact\ContactMessages;
-use App\Http\Contact\ContactView;
-use App\Http\Contact\HtmlContactView;
-use App\Http\Contact\TwigContactView;
-use App\Http\Lang\RequestLangResolver;
-use App\Http\Middleware\LangMiddleware;
-use App\Http\Task\TaskHandler;
-use App\Http\Templating\TwigFactory;
+use Gaksash\Runtime\Actions\CaptchaPngAction;
+use Gaksash\Runtime\Actions\ContactFormAction;
+use Gaksash\Runtime\Actions\ContactSubmitAction;
+use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\Contact\ContactForm;
+use Gaksash\Runtime\Contact\ContactHtmlMarkers;
+use Gaksash\Runtime\Contact\ContactMessages;
+use Gaksash\Runtime\Contact\ContactView;
+use Gaksash\Runtime\Contact\HtmlContactView;
+use Gaksash\Runtime\Contact\TwigContactView;
+use Gaksash\Runtime\Lang\RequestLangResolver;
+use Gaksash\Runtime\Middleware\LangMiddleware;
+use Gaksash\Runtime\Task\TaskHandler;
+use Gaksash\Runtime\Templating\TwigFactory;
 use Psr\Container\ContainerInterface;
 use Slim\Interfaces\RouteCollectorProxyInterface;
 

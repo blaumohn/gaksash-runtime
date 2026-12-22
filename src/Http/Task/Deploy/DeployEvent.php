@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Task\Deploy;
+namespace Gaksash\Runtime\Task\Deploy;
 
 final class DeployEvent
 {

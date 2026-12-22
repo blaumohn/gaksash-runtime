@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Runtime\RuntimeLockRunner;
-use App\Http\Security\RateLimiter;
-use App\Http\Storage\FileStorage;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Runtime\RuntimeLockRunner;
+use Gaksash\Runtime\Security\RateLimiter;
+use Gaksash\Runtime\Storage\FileStorage;
 use PHPUnit\Framework\TestCase;
 
 final class RateLimiterTest extends TestCase

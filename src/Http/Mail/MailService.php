@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Mail;
+namespace Gaksash\Runtime\Mail;
 
-use App\Http\ConfigCompiled;
+use Gaksash\Runtime\ConfigCompiled;
 use PHPMailer\PHPMailer\PHPMailer;
 
 final class MailService

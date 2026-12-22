@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Task;
 
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Task\Publish\PublishTaskHandler;
-use App\Http\Task\QueuedTask;
-use App\Http\Task\QueuedTaskFile;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Task\Publish\PublishTaskHandler;
+use Gaksash\Runtime\Task\QueuedTask;
+use Gaksash\Runtime\Task\QueuedTaskFile;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

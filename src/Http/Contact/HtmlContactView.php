@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Contact;
+namespace Gaksash\Runtime\Contact;
 
-use App\Http\SiteHtmlCache;
+use Gaksash\Runtime\SiteHtmlCache;
 use RuntimeException;
 
 /**

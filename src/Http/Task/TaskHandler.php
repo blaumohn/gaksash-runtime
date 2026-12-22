@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Task;
+namespace Gaksash\Runtime\Task;
 
 interface TaskHandler
 {

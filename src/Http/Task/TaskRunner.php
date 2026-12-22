@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Task;
+namespace Gaksash\Runtime\Task;
 
-use App\Http\Mail\MailMessage;
-use App\Http\Mail\MailService;
-use App\Http\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Mail\MailMessage;
+use Gaksash\Runtime\Mail\MailService;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 use Psr\Log\LoggerInterface;
 
 final class TaskRunner

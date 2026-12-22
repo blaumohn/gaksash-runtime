@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Actions;
+namespace Gaksash\Runtime\Actions;
 
-use App\Http\AppContext;
+use Gaksash\Runtime\AppContext;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 

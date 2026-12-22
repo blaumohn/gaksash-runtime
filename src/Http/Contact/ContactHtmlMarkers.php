@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Contact;
+namespace Gaksash\Runtime\Contact;
 
-use App\Http\View\HtmlDom;
+use Gaksash\Runtime\View\HtmlDom;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;

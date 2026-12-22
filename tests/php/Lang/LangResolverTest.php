@@ -2,7 +2,7 @@
 
 namespace Tests\Http\Lang;
 
-use App\Http\Lang\LangResolver;
+use Gaksash\Runtime\Lang\LangResolver;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

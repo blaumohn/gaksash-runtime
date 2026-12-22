@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Http\Response;
-use App\Http\ResponseHelper;
+use Gaksash\Runtime\Response;
+use Gaksash\Runtime\ResponseHelper;
 use PHPUnit\Framework\TestCase;
 use Slim\Psr7\Response as PsrResponse;
 

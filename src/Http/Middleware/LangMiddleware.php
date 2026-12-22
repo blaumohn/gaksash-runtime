@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace Gaksash\Runtime\Middleware;
 
-use App\Http\AppContext;
-use App\Http\Lang\RequestLangResolver;
-use App\Http\Url\QueryString;
+use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\Lang\RequestLangResolver;
+use Gaksash\Runtime\Url\QueryString;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;

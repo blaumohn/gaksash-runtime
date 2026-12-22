@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Lang;
+namespace Gaksash\Runtime\Lang;
 
 /**
  * Lang-Auflösung aus dem Accept-Language-Header.

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace Gaksash\Runtime\Middleware;
 
-use App\Http\AppContext;
-use App\Http\ResponseHelper;
-use App\Http\Security\SiteTokenSubjectResolver;
-use App\Http\Security\TokenService;
+use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\ResponseHelper;
+use Gaksash\Runtime\Security\SiteTokenSubjectResolver;
+use Gaksash\Runtime\Security\TokenService;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;

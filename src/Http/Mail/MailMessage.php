@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Mail;
+namespace Gaksash\Runtime\Mail;
 
 final class MailMessage
 {

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Task\Token;
+namespace Gaksash\Runtime\Task\Token;
 
-use App\Http\Security\TokenIssuanceService;
-use App\Http\Task\QueuedTask;
-use App\Http\Task\TaskHandler;
-use App\Http\Task\TaskResult;
+use Gaksash\Runtime\Security\TokenIssuanceService;
+use Gaksash\Runtime\Task\QueuedTask;
+use Gaksash\Runtime\Task\TaskHandler;
+use Gaksash\Runtime\Task\TaskResult;
 
 /**
  * Task-Handler für die Token-Verwaltung: Task-Typen token_add, token_list

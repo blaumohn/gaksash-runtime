@@ -1,3 +1,3 @@
 <?php
 
-namespace App\Http\Contact;
+namespace Gaksash\Runtime\Contact;

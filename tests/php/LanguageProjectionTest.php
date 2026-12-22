@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\Lang\LanguageProjection;
+use Gaksash\Runtime\Lang\LanguageProjection;
 use PHPUnit\Framework\TestCase;
 
 final class LanguageProjectionTest extends TestCase

@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Captcha;
+namespace Gaksash\Runtime\Captcha;
 
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Runtime\RuntimeLockRunner;
-use App\Http\Storage\FileStorage;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Runtime\RuntimeLockRunner;
+use Gaksash\Runtime\Storage\FileStorage;
 use Symfony\Component\Filesystem\Path;
 
 final class CaptchaService

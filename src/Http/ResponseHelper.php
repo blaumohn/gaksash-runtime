@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
 use Psr\Http\Message\ResponseInterface;
 use Slim\Psr7\Factory\StreamFactory;

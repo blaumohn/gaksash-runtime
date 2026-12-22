@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
-use App\Http\Lang\ErrorTexts;
-use App\Http\Lang\RequestLangResolver;
-use App\Http\Storage\StorageException;
+use Gaksash\Runtime\Lang\ErrorTexts;
+use Gaksash\Runtime\Lang\RequestLangResolver;
+use Gaksash\Runtime\Storage\StorageException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Exception\HttpNotFoundException;

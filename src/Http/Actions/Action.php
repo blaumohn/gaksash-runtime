@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Actions;
+namespace Gaksash\Runtime\Actions;
 
-use App\Http\AppContext;
-use App\Http\ResponseHelper;
+use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\ResponseHelper;
 use Psr\Http\Message\ResponseInterface;
 
 abstract class Action

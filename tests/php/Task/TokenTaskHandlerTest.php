@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace App\Tests\Task;
 
-use App\Http\SiteDefinition;
-use App\Http\SiteHtmlCache;
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Runtime\RuntimeLockRunner;
-use App\Http\Security\SiteTokenSubjectResolver;
-use App\Http\Security\TokenIssuanceService;
-use App\Http\Security\TokenService;
-use App\Http\Storage\FileStorage;
-use App\Http\Task\QueuedTask;
-use App\Http\Task\QueuedTaskFile;
-use App\Http\Task\Token\TokenTaskHandler;
+use Gaksash\Runtime\SiteDefinition;
+use Gaksash\Runtime\SiteHtmlCache;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Runtime\RuntimeLockRunner;
+use Gaksash\Runtime\Security\SiteTokenSubjectResolver;
+use Gaksash\Runtime\Security\TokenIssuanceService;
+use Gaksash\Runtime\Security\TokenService;
+use Gaksash\Runtime\Storage\FileStorage;
+use Gaksash\Runtime\Task\QueuedTask;
+use Gaksash\Runtime\Task\QueuedTaskFile;
+use Gaksash\Runtime\Task\Token\TokenTaskHandler;
 use PHPUnit\Framework\TestCase;
 
 final class TokenTaskHandlerTest extends TestCase

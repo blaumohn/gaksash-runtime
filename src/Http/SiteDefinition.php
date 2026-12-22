@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
-use App\Http\Module\ModuleRegistry;
+use Gaksash\Runtime\Module\ModuleRegistry;
 use RuntimeException;
 use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Yaml\Exception\ParseException;

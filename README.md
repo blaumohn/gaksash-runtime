@@ -1,7 +1,7 @@
 # gaksash-runtime
 
 HTTP-Laufzeit von gaksash als Composer-Bibliothek
-`blaumohn/gaksash-runtime` (Namensraum `App\Http`). Sie liefert die
+`blaumohn/gaksash-runtime` (Namensraum `Gaksash\Runtime`). Sie liefert die
 fertigen Artefakte einer Site aus und führt ihre Laufzeit-Module und Tasks
 aus. Vorlagen importieren sie für eigene Module, das CLI-Repo für Build und
 Prüfungen; auf den Host kommt nur sie.
@@ -41,14 +41,14 @@ Anfrage. Als Deploy-Root gilt der Elternordner von `$appRoot`.
 Nur die folgenden Namen sind öffentlich. Alles andere gilt als intern und
 kann sich ohne Ankündigung ändern.
 
-- `App\Http\Module\SiteModule`: Interface eines Laufzeit-Moduls; meldet
+- `Gaksash\Runtime\Module\SiteModule`: Interface eines Laufzeit-Moduls; meldet
   Routen an und liefert Task-Handler.
-- `App\Http\Task\TaskHandler`: Interface für die Bearbeitung von Tasks.
-- `App\Http\Task\TaskResult`: Ergebnis eines Tasks (`ok` oder `fail`).
-- `App\Http\Task\QueuedTask`: Eingereihter Task mit Typ und Daten.
-- `App\Http\Security\TokenSubjectResolver`: Interface, das prüft, ob zu
+- `Gaksash\Runtime\Task\TaskHandler`: Interface für die Bearbeitung von Tasks.
+- `Gaksash\Runtime\Task\TaskResult`: Ergebnis eines Tasks (`ok` oder `fail`).
+- `Gaksash\Runtime\Task\QueuedTask`: Eingereihter Task mit Typ und Daten.
+- `Gaksash\Runtime\Security\TokenSubjectResolver`: Interface, das prüft, ob zu
   einem Token-Profil privater Inhalt existiert.
-- `App\Http\AppContext`: Dienste, die Module erhalten, als öffentliche
+- `Gaksash\Runtime\AppContext`: Dienste, die Module erhalten, als öffentliche
   Eigenschaften:
   `config`, `logger`, `twig`, `site`, `pageView`, `htmlCache`,
   `langResolver`, `responseFactory`, `tokenService`, `captchaService`,

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Task\Deploy;
+namespace Gaksash\Runtime\Task\Deploy;
 
-use App\Http\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
 
 final class DeployHistoryWriter
 {

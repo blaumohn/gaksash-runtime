@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\AppBuilder;
-use App\Http\ConfigCompiled;
+use Gaksash\Runtime\AppBuilder;
+use Gaksash\Runtime\ConfigCompiled;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 

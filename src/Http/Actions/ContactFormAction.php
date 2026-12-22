@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Actions;
+namespace Gaksash\Runtime\Actions;
 
-use App\Http\AppContext;
-use App\Http\Contact\ContactForm;
-use App\Http\Contact\ContactMessages;
-use App\Http\Contact\ContactView;
-use App\Http\ResponseHelper;
+use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\Contact\ContactForm;
+use Gaksash\Runtime\Contact\ContactMessages;
+use Gaksash\Runtime\Contact\ContactView;
+use Gaksash\Runtime\ResponseHelper;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 

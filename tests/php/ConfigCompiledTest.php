@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\ConfigCompiled;
+use Gaksash\Runtime\ConfigCompiled;
 use PHPUnit\Framework\TestCase;
 
 final class ConfigCompiledTest extends TestCase

@@ -16,7 +16,7 @@
  * kodierte Keys wie "la%6eg", die ein roher Präfixvergleich übersehen würde).
  */
 
-namespace App\Http\Url;
+namespace Gaksash\Runtime\Url;
 
 final class QueryString
 {

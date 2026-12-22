@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Runtime;
+namespace Gaksash\Runtime\Runtime;
 
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\FlockStore;

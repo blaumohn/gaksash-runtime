@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\SchemaValidator;
+use Gaksash\Runtime\SchemaValidator;
 use PHPUnit\Framework\TestCase;
 
 final class SchemaValidatorTest extends TestCase

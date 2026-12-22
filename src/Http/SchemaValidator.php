@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
 use Opis\JsonSchema\Errors\ErrorFormatter;
 use Opis\JsonSchema\Resolvers\SchemaResolver;

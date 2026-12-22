@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Module;
+namespace Gaksash\Runtime\Module;
 
-use App\Http\AppContext;
-use App\Http\Task\TaskHandler;
+use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\Task\TaskHandler;
 use Psr\Container\ContainerInterface;
 use Slim\Interfaces\RouteCollectorProxyInterface;
 

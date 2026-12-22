@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Contact;
+namespace Gaksash\Runtime\Contact;
 
-use App\Http\AppContext;
-use App\Http\View\PageViewBuilder;
+use Gaksash\Runtime\AppContext;
+use Gaksash\Runtime\View\PageViewBuilder;
 use Twig\Environment;
 
 /**

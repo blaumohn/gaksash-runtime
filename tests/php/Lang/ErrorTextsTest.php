@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Http\Lang;
 
-use App\Http\Lang\ErrorTexts;
+use Gaksash\Runtime\Lang\ErrorTexts;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -58,7 +58,7 @@ final class ErrorTextsTest extends TestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(
             'Fehlertexte: Sprache fr fehlt in '
-                . 'App\Http\Lang\ErrorTexts.'
+                . 'Gaksash\Runtime\Lang\ErrorTexts.'
         );
 
         ErrorTexts::assertLanguages(['de', 'fr', 'it']);

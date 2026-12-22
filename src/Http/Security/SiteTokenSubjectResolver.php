@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Security;
+namespace Gaksash\Runtime\Security;
 
-use App\Http\SiteDefinition;
-use App\Http\SiteHtmlCache;
+use Gaksash\Runtime\SiteDefinition;
+use Gaksash\Runtime\SiteHtmlCache;
 
 /**
  * Ein Token-Profil hat eine Seite, wenn für mindestens eine Token-Seite

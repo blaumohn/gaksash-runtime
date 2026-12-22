@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
-use App\Http\Storage\FileStorage;
+use Gaksash\Runtime\Storage\FileStorage;
 use Symfony\Component\Filesystem\Path;
 
 final class SiteHtmlCache

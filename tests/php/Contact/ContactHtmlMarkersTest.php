@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Http\Contact\ContactForm;
-use App\Http\Contact\ContactHtmlMarkers;
+use Gaksash\Runtime\Contact\ContactForm;
+use Gaksash\Runtime\Contact\ContactHtmlMarkers;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Task\Deploy;
+namespace Gaksash\Runtime\Task\Deploy;
 
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Runtime\RuntimeLockRunner;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Runtime\RuntimeLockRunner;
 
 final class DeploySwitcher
 {

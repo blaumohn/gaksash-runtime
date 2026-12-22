@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Task\Deploy;
+namespace Gaksash\Runtime\Task\Deploy;
 
-use App\Http\Task\QueuedTask;
-use App\Http\Task\TaskHandler;
-use App\Http\Task\TaskResult;
+use Gaksash\Runtime\Task\QueuedTask;
+use Gaksash\Runtime\Task\TaskHandler;
+use Gaksash\Runtime\Task\TaskResult;
 
 final class DeploySwitchTaskHandler implements TaskHandler
 {

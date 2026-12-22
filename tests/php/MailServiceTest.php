@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
-use App\Http\ConfigCompiled;
-use App\Http\Mail\MailMessage;
-use App\Http\Mail\MailService;
+use Gaksash\Runtime\ConfigCompiled;
+use Gaksash\Runtime\Mail\MailMessage;
+use Gaksash\Runtime\Mail\MailService;
 use PHPUnit\Framework\TestCase;
 
 final class MailServiceTest extends TestCase

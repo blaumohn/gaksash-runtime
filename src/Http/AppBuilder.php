@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
-use App\Http\Lang\ErrorTexts;
-use App\Http\Lang\RequestLangResolver;
+use Gaksash\Runtime\Lang\ErrorTexts;
+use Gaksash\Runtime\Lang\RequestLangResolver;
 use Slim\App;
 use Slim\Factory\AppFactory as SlimAppFactory;
 

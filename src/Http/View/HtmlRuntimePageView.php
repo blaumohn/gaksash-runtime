@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\View;
+namespace Gaksash\Runtime\View;
 
-use App\Http\SiteHtmlCache;
+use Gaksash\Runtime\SiteHtmlCache;
 use RuntimeException;
 
 /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\View;
+namespace Gaksash\Runtime\View;
 
 final class PageViewBuilder
 {

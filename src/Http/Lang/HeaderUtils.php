@@ -6,7 +6,7 @@
  * To update: copy the source file and change the namespace below.
  */
 
-namespace App\Http\Lang;
+namespace Gaksash\Runtime\Lang;
 
 class HeaderUtils
 {

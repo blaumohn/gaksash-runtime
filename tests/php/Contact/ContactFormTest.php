@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\Contact\ContactForm;
+use Gaksash\Runtime\Contact\ContactForm;
 use PHPUnit\Framework\TestCase;
 
 /** Formularschema der Vorlage: Laden, Auslesen und Prüfen. */

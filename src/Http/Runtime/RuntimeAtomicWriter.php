@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Runtime;
+namespace Gaksash\Runtime\Runtime;
 
 final class RuntimeAtomicWriter
 {

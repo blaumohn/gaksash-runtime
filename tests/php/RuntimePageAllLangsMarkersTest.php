@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\View\RuntimePageMarkers;
+use Gaksash\Runtime\View\RuntimePageMarkers;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Task\Publish;
+namespace Gaksash\Runtime\Task\Publish;
 
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Task\QueuedTask;
-use App\Http\Task\TaskHandler;
-use App\Http\Task\TaskResult;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Task\QueuedTask;
+use Gaksash\Runtime\Task\TaskHandler;
+use Gaksash\Runtime\Task\TaskResult;
 use Symfony\Component\Filesystem\Path;
 
 /**

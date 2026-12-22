@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Contact;
+namespace Gaksash\Runtime\Contact;
 
-use App\Http\Mail\MailMessage;
-use App\Http\SchemaValidator;
+use Gaksash\Runtime\Mail\MailMessage;
+use Gaksash\Runtime\SchemaValidator;
 use RuntimeException;
 use Symfony\Component\Filesystem\Path;
 use Symfony\Component\Yaml\Exception\ParseException;

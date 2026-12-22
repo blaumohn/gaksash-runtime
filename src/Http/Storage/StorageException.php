@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Storage;
+namespace Gaksash\Runtime\Storage;
 
 final class StorageException extends \RuntimeException
 {

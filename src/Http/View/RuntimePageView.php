@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\View;
+namespace Gaksash\Runtime\View;
 
 /**
  * Darstellung der Laufzeitseiten des Gerüsts: Sprachauswahl (300),

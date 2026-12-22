@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http;
+namespace Gaksash\Runtime;
 
 final class Response
 {

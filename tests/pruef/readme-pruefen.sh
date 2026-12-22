@@ -8,12 +8,12 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 readme="$root/README.md"
 
-expected='App\Http\Module\SiteModule
-App\Http\Task\TaskHandler
-App\Http\Task\TaskResult
-App\Http\Task\QueuedTask
-App\Http\Security\TokenSubjectResolver
-App\Http\AppContext
+expected='Gaksash\Runtime\Module\SiteModule
+Gaksash\Runtime\Task\TaskHandler
+Gaksash\Runtime\Task\TaskResult
+Gaksash\Runtime\Task\QueuedTask
+Gaksash\Runtime\Security\TokenSubjectResolver
+Gaksash\Runtime\AppContext
 run_bootstrap'
 
 if [ ! -f "$readme" ]; then
@@ -43,8 +43,8 @@ for name in $listed; do
     printf '%s\n' "$expected" | grep -qxF -- "$name" ||
         report "README: $name gehört nicht zur öffentlichen Schnittstelle"
     case $name in
-        'App\Http\'*)
-            file="src/Http/$(printf '%s' "${name#'App\Http\'}" | tr '\\' '/').php"
+        'Gaksash\Runtime\'*)
+            file="src/Http/$(printf '%s' "${name#'Gaksash\Runtime\'}" | tr '\\' '/').php"
             [ -f "$root/$file" ] || report "$name: Datei $file fehlt"
             ;;
     esac

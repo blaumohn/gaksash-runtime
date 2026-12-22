@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Templating;
+namespace Gaksash\Runtime\Templating;
 
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;

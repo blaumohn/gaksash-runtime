@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-use App\Http\ConfigCompiled;
-use App\Http\SiteDefinition;
-use App\Http\SiteHtmlCache;
-use App\Http\Mail\MailService;
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Runtime\RuntimeLockRunner;
-use App\Http\Security\SiteTokenSubjectResolver;
-use App\Http\Security\TokenIssuanceService;
-use App\Http\Security\TokenService;
-use App\Http\Storage\FileStorage;
-use App\Http\Task\Deploy\DeploySwitchTaskHandler;
-use App\Http\Task\Deploy\DeploySwitcher;
-use App\Http\Task\Deploy\SlotSwitchCommand;
-use App\Http\Task\QueuedTask;
-use App\Http\Task\QueuedTaskFile;
-use App\Http\Task\Token\TokenTaskHandler;
-use App\Http\Task\TaskRunner;
+use Gaksash\Runtime\ConfigCompiled;
+use Gaksash\Runtime\SiteDefinition;
+use Gaksash\Runtime\SiteHtmlCache;
+use Gaksash\Runtime\Mail\MailService;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Runtime\RuntimeLockRunner;
+use Gaksash\Runtime\Security\SiteTokenSubjectResolver;
+use Gaksash\Runtime\Security\TokenIssuanceService;
+use Gaksash\Runtime\Security\TokenService;
+use Gaksash\Runtime\Storage\FileStorage;
+use Gaksash\Runtime\Task\Deploy\DeploySwitchTaskHandler;
+use Gaksash\Runtime\Task\Deploy\DeploySwitcher;
+use Gaksash\Runtime\Task\Deploy\SlotSwitchCommand;
+use Gaksash\Runtime\Task\QueuedTask;
+use Gaksash\Runtime\Task\QueuedTaskFile;
+use Gaksash\Runtime\Task\Token\TokenTaskHandler;
+use Gaksash\Runtime\Task\TaskRunner;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 

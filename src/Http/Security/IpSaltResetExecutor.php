@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Security;
+namespace Gaksash\Runtime\Security;
 
 use Symfony\Component\Filesystem\Path;
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Lang;
+namespace Gaksash\Runtime\Lang;
 
-use App\Http\AppContext;
+use Gaksash\Runtime\AppContext;
 use Psr\Http\Message\ServerRequestInterface;
 
 final class RequestLangResolver

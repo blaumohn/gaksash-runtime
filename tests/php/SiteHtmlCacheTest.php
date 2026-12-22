@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Http\SiteHtmlCache;
-use App\Http\Storage\FileStorage;
+use Gaksash\Runtime\SiteHtmlCache;
+use Gaksash\Runtime\Storage\FileStorage;
 use PHPUnit\Framework\TestCase;
 
 final class SiteHtmlCacheTest extends TestCase

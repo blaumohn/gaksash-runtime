@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Contact;
+namespace Gaksash\Runtime\Contact;
 
 /**
  * Darstellung von Kontaktformular und Bestätigung; die Vorlage wählt

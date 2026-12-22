@@ -2,7 +2,7 @@
 
 namespace Tests\Http\Url;
 
-use App\Http\Url\QueryString;
+use Gaksash\Runtime\Url\QueryString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

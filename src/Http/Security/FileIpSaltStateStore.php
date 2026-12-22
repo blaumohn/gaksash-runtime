@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Security;
+namespace Gaksash\Runtime\Security;
 
-use App\Http\Runtime\RuntimeAtomicWriter;
-use App\Http\Storage\FileStorage;
+use Gaksash\Runtime\Runtime\RuntimeAtomicWriter;
+use Gaksash\Runtime\Storage\FileStorage;
 use Symfony\Component\Filesystem\Path;
 
 final class FileIpSaltStateStore implements IpSaltStateStore
