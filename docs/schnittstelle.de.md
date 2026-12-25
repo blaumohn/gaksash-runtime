@@ -766,7 +766,8 @@ Art: `PublishTaskHandler`, `DeploySwitchTaskHandler` Fertigteile (ab Werk,
 `slot-patterns.json` intern. Keine Namen für Vorlagen; die Aufgaben sind
 Schnittstelle zur CLI.
 
-Träger: `Task/Publish/PublishTaskHandler.php:21` (`TYPE`), `:47-` (`handle`);
+Träger: `Task/Publish/PublishTaskHandler.php:33` (`TYPE`), `:59-` (`handle`),
+`:69` (`publish`), `:113` (`removeStale`);
 `Task/Deploy/DeploySwitchTaskHandler.php:30` (`handle`),
 `Task/Deploy/SlotSwitchCommand.php:21-30`, `:84` (`validatePreparedSlots`),
 `Task/Deploy/DeploySwitcher.php:17` (`switchTo`).
@@ -781,11 +782,30 @@ type = deploy_switch    ; Schlüssel app, vendor, pipeline_run_id
 task_id = dep-1
 ```
 
+`var/cache/html` gehört dem Build: Nach dem Schreiben aller neuen Dateien
+löscht `publish` dort jede Datei, die nicht im HTML-Staging liegt (Vergleich
+über den relativen Pfad, auch in Unterordnern), und entfernt dabei leer
+gewordene Unterordner; `var/cache/html` selbst bleibt. Ein symbolischer Link,
+der im Staging fehlt, wird selbst gelöscht, sein Ziel bleibt. `public/` bleibt
+unberührt: Dort wird nur geschrieben, nie gelöscht. Die Ergebnismeldung nennt
+die Zahl der gelöschten Dateien („Veröffentlicht: n HTML-Datei(en), m
+public-Datei(en), k Datei(en) gelöscht“).
+
 Fehlbenutzung:
 
-- `publish` ohne HTML im Staging: `RuntimeException` (`PublishTaskHandler.php:81`);
+- `publish` ohne HTML im Staging: `RuntimeException` (`PublishTaskHandler.php:162`);
   `index.php` oder `.htaccess` im `public`-Staging: `RuntimeException`
-  (`:86-93`, `:30`). Das Staging wird danach gelöscht (`:49-53`).
+  (`:166-175`, `:42`). Das Staging wird danach gelöscht (`:62-66`).
+- `publish` mit `var/cache/html` als symbolischem Link oder mit einem Link
+  als Ordner auf dem Weg zu einer Zieldatei: `RuntimeException`, die den Pfad
+  nennt (`:185-202`, `checkHtmlTarget`). Die Prüfung läuft vor dem ersten
+  Schreiben.
+- Bei den Prüffehlern oben wird weder geschrieben noch gelöscht. Scheitert
+  das Schreiben einer Datei, wird nichts gelöscht; bereits geschriebene Dateien
+  bleiben liegen (Schreiben `:80-81`, Aufräumen erst danach `:82-85`).
+- `publish`: Lässt sich eine nicht im Staging vorhandene Datei unter
+  `var/cache/html` nicht löschen, endet der Task mit `RuntimeException`, die
+  den Pfad nennt (`:147`; Ergebnis `fail`).
 - `deploy_switch` ohne `pipeline_run_id`: `RuntimeException`
   (`SlotSwitchCommand.php:17`); Vendor-Sentinel fehlt oder ungültig:
   `:49-58`; Slot fehlt oder leer: `:110-133`.

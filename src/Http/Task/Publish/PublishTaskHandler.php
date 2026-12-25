@@ -13,8 +13,18 @@ use Symfony\Component\Filesystem\Path;
  * Deploy. var/tmp/publish/html geht nach var/cache/html,
  * var/tmp/publish/public nach public. Geprüft wird vor dem ersten
  * Schreiben: Im HTML-Staging liegt mindestens eine HTML-Datei, im
- * public-Staging kein Einstieg der App (index.php, .htaccess). Das
+ * public-Staging kein Einstieg der App (index.php, .htaccess), und weder
+ * var/cache/html noch ein Ordner auf dem Weg zu einer Zieldatei darunter
+ * ist ein symbolischer Link (sonst Fehler mit dem Pfad). Das
  * Staging wird danach geleert, auch nach einem Fehler.
+ *
+ * var/cache/html gehört dem Build: Nachdem alle neuen Dateien geschrieben
+ * sind, werden dort alle Dateien gelöscht, die nicht im HTML-Staging
+ * liegen (Vergleich über den relativen Pfad), und dabei leer gewordene
+ * Unterordner entfernt. Symbolische Links werden nie verfolgt; ein Link
+ * außerhalb des Stagings wird selbst entfernt, sein Ziel bleibt. Lässt sich
+ * eine Datei nicht löschen, endet der Task mit einem Fehler, der sie nennt.
+ * public bleibt unberührt: dort wird nur geschrieben, nie gelöscht.
  *
  * @internal
  */
@@ -64,12 +74,81 @@ final class PublishTaskHandler implements TaskHandler
         $publicFiles = $this->findFiles($publicStaging);
         $this->checkHtml($htmlStaging, $htmlFiles);
         $this->checkPublic($publicStaging, $publicFiles);
+        $htmlTarget = Path::join($appRoot, self::HTML_TARGET);
+        $this->checkHtmlTarget($htmlTarget, $htmlStaging, $htmlFiles);
 
-        $this->copyFiles($htmlStaging, $htmlFiles, Path::join($appRoot, self::HTML_TARGET));
+        $this->copyFiles($htmlStaging, $htmlFiles, $htmlTarget);
         $this->copyFiles($publicStaging, $publicFiles, Path::join($appRoot, self::PUBLIC_TARGET));
+        $removed = $this->removeStale(
+            $htmlTarget,
+            $this->relativeSet($htmlStaging, $htmlFiles)
+        );
         $html = count($htmlFiles);
         $public = count($publicFiles);
-        return TaskResult::ok("Veröffentlicht: {$html} HTML-Datei(en), {$public} public-Datei(en)");
+        return TaskResult::ok(
+            "Veröffentlicht: {$html} HTML-Datei(en), {$public} public-Datei(en), {$removed} Datei(en) gelöscht"
+        );
+    }
+
+    /**
+     * @param list<string> $files
+     * @return array<string, true>
+     */
+    private function relativeSet(string $staging, array $files): array
+    {
+        $set = [];
+        foreach ($files as $file) {
+            $set[$this->relativePath($staging, $file)] = true;
+        }
+        return $set;
+    }
+
+    /**
+     * Löscht unter $target alles, dessen relativer Pfad nicht in $keep steht,
+     * und entfernt leere Unterordner ($target selbst bleibt).
+     *
+     * @param array<string, true> $keep
+     * @return int Zahl der gelöschten Dateien und Links
+     */
+    private function removeStale(string $target, array $keep): int
+    {
+        if (!is_dir($target) || is_link($target)) {
+            return 0;
+        }
+        return $this->pruneDir($target, '', $keep);
+    }
+
+    /** @param array<string, true> $keep */
+    private function pruneDir(string $dir, string $relative, array $keep): int
+    {
+        $names = scandir($dir);
+        if ($names === false) {
+            throw new \RuntimeException("Ordner nicht lesbar: {$dir}");
+        }
+        $removed = 0;
+        foreach ($names as $name) {
+            if ($name === '.' || $name === '..') {
+                continue;
+            }
+            $path = $dir . DIRECTORY_SEPARATOR . $name;
+            $rel = $relative === '' ? $name : $relative . DIRECTORY_SEPARATOR . $name;
+            // Links zuerst: is_dir() folgt Links, der Link selbst ist der Eintrag.
+            if (!is_link($path) && is_dir($path)) {
+                $removed += $this->pruneDir($path, $rel, $keep);
+                if ((scandir($path) ?: []) === ['.', '..'] && !@rmdir($path)) {
+                    throw new \RuntimeException("Ordner nicht löschbar: {$path}");
+                }
+                continue;
+            }
+            if (isset($keep[$rel])) {
+                continue;
+            }
+            if (!@unlink($path)) {
+                throw new \RuntimeException("Überzählige Datei nicht löschbar: {$path}");
+            }
+            $removed++;
+        }
+        return $removed;
     }
 
     /** @param list<string> $files */
@@ -92,6 +171,32 @@ final class PublishTaskHandler implements TaskHandler
                     'public-Staging enthält Einstieg der App: '
                         . $this->relativePath($staging, $file)
                 );
+            }
+        }
+    }
+
+    /**
+     * var/cache/html und jeder vorhandene Ordner auf dem Weg zu einer
+     * Zieldatei darf kein Link sein: Das Schreiben ginge durch den Link, das
+     * Aufräumen entfernte ihn danach oder liefe ins Leere.
+     *
+     * @param list<string> $files
+     */
+    private function checkHtmlTarget(string $target, string $staging, array $files): void
+    {
+        if (is_link($target)) {
+            throw new \RuntimeException("var/cache/html ist ein symbolischer Link: {$target}");
+        }
+        $checked = [];
+        foreach ($files as $file) {
+            $dir = dirname($this->relativePath($staging, $file));
+            while ($dir !== '.' && $dir !== '' && !isset($checked[$dir])) {
+                $checked[$dir] = true;
+                $path = $target . DIRECTORY_SEPARATOR . $dir;
+                if (is_link($path)) {
+                    throw new \RuntimeException("Ordner im HTML-Ziel ist ein symbolischer Link: {$path}");
+                }
+                $dir = dirname($dir);
             }
         }
     }
